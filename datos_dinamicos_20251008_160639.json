@@ -1,0 +1,546 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nombre": "Juan Pérez",
+      "edad": 28,
+      "ingresos": 15000,
+      "perfil_riesgo": "moderado"
+    },
+    {
+      "id": 2,
+      "nombre": "María González",
+      "edad": 35,
+      "ingresos": 25000,
+      "perfil_riesgo": "conservador"
+    },
+    {
+      "id": 3,
+      "nombre": "Carlos López",
+      "edad": 42,
+      "ingresos": 18000,
+      "perfil_riesgo": "agresivo"
+    },
+    {
+      "id": 4,
+      "nombre": "Ana Martínez",
+      "edad": 30,
+      "ingresos": 12000,
+      "perfil_riesgo": "conservador"
+    },
+    {
+      "id": 5,
+      "nombre": "Luis Rodríguez",
+      "edad": 26,
+      "ingresos": 8000,
+      "perfil_riesgo": "moderado"
+    }
+  ],
+  "transacciones": [
+    {
+      "id": 1,
+      "usuario": "María González",
+      "categoria": "Transporte",
+      "monto": 450.64,
+      "tipo": "transferencia",
+      "fecha": "2025-09-11 16:06:14",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 2,
+      "usuario": "Carlos López",
+      "categoria": "Transporte",
+      "monto": 186.94,
+      "tipo": "gasto",
+      "fecha": "2025-09-24 16:06:14",
+      "descripcion": "Gasto en Transporte",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 3,
+      "usuario": "Ana Martínez",
+      "categoria": "Vivienda",
+      "monto": 12018.99,
+      "tipo": "ingreso",
+      "fecha": "2025-09-14 16:06:14",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 4,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Vivienda",
+      "monto": 213.16,
+      "tipo": "transferencia",
+      "fecha": "2025-09-12 16:06:14",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 5,
+      "usuario": "Ana Martínez",
+      "categoria": "Transporte",
+      "monto": 38.28,
+      "tipo": "gasto",
+      "fecha": "2025-09-19 16:06:14",
+      "descripcion": "Gasto en Transporte",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 6,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Alimentación",
+      "monto": 10691.71,
+      "tipo": "ingreso",
+      "fecha": "2025-09-27 16:06:14",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 7,
+      "usuario": "Juan Pérez",
+      "categoria": "Viajes",
+      "monto": 28.42,
+      "tipo": "gasto",
+      "fecha": "2025-09-12 16:06:14",
+      "descripcion": "Gasto en Viajes",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 8,
+      "usuario": "Ana Martínez",
+      "categoria": "Ahorro",
+      "monto": 11963.89,
+      "tipo": "ingreso",
+      "fecha": "2025-09-23 16:06:14",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 9,
+      "usuario": "María González",
+      "categoria": "Salud",
+      "monto": 282.93,
+      "tipo": "gasto",
+      "fecha": "2025-09-11 16:06:14",
+      "descripcion": "Gasto en Salud",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 10,
+      "usuario": "Carlos López",
+      "categoria": "Vivienda",
+      "monto": 7658.01,
+      "tipo": "ingreso",
+      "fecha": "2025-09-26 16:06:14",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 11,
+      "usuario": "Ana Martínez",
+      "categoria": "Salud",
+      "monto": 1628.97,
+      "tipo": "transferencia",
+      "fecha": "2025-09-19 16:06:14",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 12,
+      "usuario": "María González",
+      "categoria": "Viajes",
+      "monto": 6176.69,
+      "tipo": "ingreso",
+      "fecha": "2025-09-29 16:06:14",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 13,
+      "usuario": "María González",
+      "categoria": "Ropa",
+      "monto": 136.97,
+      "tipo": "gasto",
+      "fecha": "2025-09-30 16:06:14",
+      "descripcion": "Gasto en Ropa",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 14,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Viajes",
+      "monto": 413.58,
+      "tipo": "gasto",
+      "fecha": "2025-09-22 16:06:14",
+      "descripcion": "Gasto en Viajes",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 15,
+      "usuario": "María González",
+      "categoria": "Tecnología",
+      "monto": 965.92,
+      "tipo": "transferencia",
+      "fecha": "2025-09-19 16:06:14",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 16,
+      "usuario": "Ana Martínez",
+      "categoria": "Ropa",
+      "monto": 1205.5,
+      "tipo": "transferencia",
+      "fecha": "2025-10-03 16:06:14",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 17,
+      "usuario": "María González",
+      "categoria": "Ahorro",
+      "monto": 106.56,
+      "tipo": "gasto",
+      "fecha": "2025-10-06 16:06:14",
+      "descripcion": "Gasto en Ahorro",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 18,
+      "usuario": "Juan Pérez",
+      "categoria": "Salud",
+      "monto": 3001.01,
+      "tipo": "ingreso",
+      "fecha": "2025-09-29 16:06:14",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 19,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Vivienda",
+      "monto": 11947.89,
+      "tipo": "ingreso",
+      "fecha": "2025-09-26 16:06:14",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 20,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Transporte",
+      "monto": 758.88,
+      "tipo": "transferencia",
+      "fecha": "2025-09-15 16:06:14",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 21,
+      "usuario": "Ana Martínez",
+      "categoria": "Transporte",
+      "monto": 6236.31,
+      "tipo": "ingreso",
+      "fecha": "2025-09-25 16:06:14",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 22,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Alimentación",
+      "monto": 474.38,
+      "tipo": "transferencia",
+      "fecha": "2025-09-08 16:06:14",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 23,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Salud",
+      "monto": 5339.22,
+      "tipo": "ingreso",
+      "fecha": "2025-09-10 16:06:14",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 24,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Vivienda",
+      "monto": 1018.17,
+      "tipo": "ingreso",
+      "fecha": "2025-09-20 16:06:14",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 25,
+      "usuario": "María González",
+      "categoria": "Viajes",
+      "monto": 9177.35,
+      "tipo": "ingreso",
+      "fecha": "2025-09-26 16:06:14",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 26,
+      "usuario": "Ana Martínez",
+      "categoria": "Ahorro",
+      "monto": 634.66,
+      "tipo": "transferencia",
+      "fecha": "2025-09-09 16:06:14",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 27,
+      "usuario": "Carlos López",
+      "categoria": "Ropa",
+      "monto": 327.79,
+      "tipo": "transferencia",
+      "fecha": "2025-09-27 16:06:14",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 28,
+      "usuario": "Juan Pérez",
+      "categoria": "Viajes",
+      "monto": 117.16,
+      "tipo": "gasto",
+      "fecha": "2025-09-13 16:06:14",
+      "descripcion": "Gasto en Viajes",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 29,
+      "usuario": "Juan Pérez",
+      "categoria": "Transporte",
+      "monto": 75.09,
+      "tipo": "gasto",
+      "fecha": "2025-09-12 16:06:14",
+      "descripcion": "Gasto en Transporte",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 30,
+      "usuario": "Carlos López",
+      "categoria": "Viajes",
+      "monto": 488.93,
+      "tipo": "transferencia",
+      "fecha": "2025-09-29 16:06:14",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    }
+  ],
+  "deudas": [
+    {
+      "id": 1,
+      "usuario": "Carlos López",
+      "tipo_deuda": "Tarjeta de Crédito",
+      "monto_original": 81746.63,
+      "saldo_actual": 61390.45,
+      "interes": 20.12,
+      "fecha_vencimiento": "2026-08-26",
+      "probabilidad_default": 26.32,
+      "score_credito": 646
+    },
+    {
+      "id": 2,
+      "usuario": "Luis Rodríguez",
+      "tipo_deuda": "Préstamo Hipotecario",
+      "monto_original": 15854.26,
+      "saldo_actual": 5133.88,
+      "interes": 29.9,
+      "fecha_vencimiento": "2025-11-22",
+      "probabilidad_default": 35.18,
+      "score_credito": 689
+    },
+    {
+      "id": 3,
+      "usuario": "Luis Rodríguez",
+      "tipo_deuda": "Crédito Educativo",
+      "monto_original": 43533.27,
+      "saldo_actual": 27430.21,
+      "interes": 24.97,
+      "fecha_vencimiento": "2026-09-25",
+      "probabilidad_default": 30.51,
+      "score_credito": 782
+    },
+    {
+      "id": 4,
+      "usuario": "María González",
+      "tipo_deuda": "Préstamo Personal",
+      "monto_original": 50537.96,
+      "saldo_actual": 29249.96,
+      "interes": 19.34,
+      "fecha_vencimiento": "2026-04-02",
+      "probabilidad_default": 37.92,
+      "score_credito": 625
+    },
+    {
+      "id": 5,
+      "usuario": "María González",
+      "tipo_deuda": "Tarjeta de Crédito",
+      "monto_original": 36120.0,
+      "saldo_actual": 6283.43,
+      "interes": 11.58,
+      "fecha_vencimiento": "2026-02-02",
+      "probabilidad_default": 16.68,
+      "score_credito": 781
+    },
+    {
+      "id": 6,
+      "usuario": "Juan Pérez",
+      "tipo_deuda": "Crédito Educativo",
+      "monto_original": 57255.53,
+      "saldo_actual": 9580.49,
+      "interes": 16.77,
+      "fecha_vencimiento": "2026-04-30",
+      "probabilidad_default": 50,
+      "score_credito": 701
+    },
+    {
+      "id": 7,
+      "usuario": "María González",
+      "tipo_deuda": "Préstamo Personal",
+      "monto_original": 50052.27,
+      "saldo_actual": 7188.23,
+      "interes": 23.4,
+      "fecha_vencimiento": "2026-04-26",
+      "probabilidad_default": 23.61,
+      "score_credito": 639
+    },
+    {
+      "id": 8,
+      "usuario": "Luis Rodríguez",
+      "tipo_deuda": "Tarjeta de Crédito",
+      "monto_original": 5980.1,
+      "saldo_actual": 4220.52,
+      "interes": 27.26,
+      "fecha_vencimiento": "2026-07-29",
+      "probabilidad_default": 8.83,
+      "score_credito": 723
+    },
+    {
+      "id": 9,
+      "usuario": "Carlos López",
+      "tipo_deuda": "Tarjeta de Crédito",
+      "monto_original": 44199.21,
+      "saldo_actual": 5243.32,
+      "interes": 6.04,
+      "fecha_vencimiento": "2025-11-07",
+      "probabilidad_default": 10.159141175540947,
+      "score_credito": 634
+    }
+  ],
+  "inversiones": [
+    {
+      "id": 1,
+      "usuario": "Carlos López",
+      "tipo_inversion": "Fondos de Inversión",
+      "monto_invertido": 3557.76,
+      "rendimiento_esperado": 5.0,
+      "riesgo": 3,
+      "recomendacion_ia": "agresivo",
+      "score_recomendacion": 90
+    },
+    {
+      "id": 2,
+      "usuario": "Carlos López",
+      "tipo_inversion": "Bonos",
+      "monto_invertido": 16805.25,
+      "rendimiento_esperado": 12.26,
+      "riesgo": 2,
+      "recomendacion_ia": "conservador",
+      "score_recomendacion": 87
+    },
+    {
+      "id": 3,
+      "usuario": "Ana Martínez",
+      "tipo_inversion": "Acciones",
+      "monto_invertido": 27854.71,
+      "rendimiento_esperado": 11.13,
+      "riesgo": 4,
+      "recomendacion_ia": "moderado",
+      "score_recomendacion": 90
+    },
+    {
+      "id": 4,
+      "usuario": "María González",
+      "tipo_inversion": "Cuenta de Ahorro",
+      "monto_invertido": 37114.44,
+      "rendimiento_esperado": 11.66,
+      "riesgo": 2,
+      "recomendacion_ia": "agresivo",
+      "score_recomendacion": 80
+    },
+    {
+      "id": 5,
+      "usuario": "Carlos López",
+      "tipo_inversion": "Cuenta de Ahorro",
+      "monto_invertido": 14283.07,
+      "rendimiento_esperado": 4.26,
+      "riesgo": 2,
+      "recomendacion_ia": "conservador",
+      "score_recomendacion": 86
+    },
+    {
+      "id": 6,
+      "usuario": "Luis Rodríguez",
+      "tipo_inversion": "Criptomonedas",
+      "monto_invertido": 20688.78,
+      "rendimiento_esperado": 11.36,
+      "riesgo": 1,
+      "recomendacion_ia": "moderado",
+      "score_recomendacion": 68
+    },
+    {
+      "id": 7,
+      "usuario": "Luis Rodríguez",
+      "tipo_inversion": "Fondos de Inversión",
+      "monto_invertido": 38959.57,
+      "rendimiento_esperado": 5.78,
+      "riesgo": 4,
+      "recomendacion_ia": "conservador",
+      "score_recomendacion": 78
+    }
+  ],
+  "alertas": [],
+  "recomendaciones": []
+}

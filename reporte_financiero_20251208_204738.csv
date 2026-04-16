@@ -1,0 +1,20 @@
+Tipo,Categoría,Descripción,Monto,Fecha
+Ingreso,Otros,Salario mensual,18000.0,2025-10-09
+Ingreso,Otros,Freelance proyecto,5000.0,2025-10-24
+Ingreso,Otros,Salario mensual,18000.0,2025-11-08
+Ingreso,Otros,Venta de consultoría,8000.0,2025-11-23
+Ingreso,Otros,Salario mensual,18000.0,2025-12-08
+Gasto,Vivienda,Renta,6000.0,2025-10-14
+Gasto,Servicios,Servicios básicos,1200.0,2025-10-19
+Gasto,Alimentación,Supermercado,3000.0,2025-10-24
+Gasto,Transporte,Gasolina,1500.0,2025-10-29
+Gasto,Tecnología,Laptop nueva,25000.0,2025-11-03
+Gasto,Vivienda,Renta,6000.0,2025-11-08
+Gasto,Entretenimiento,Videojuegos y streaming,1200.0,2025-11-13
+Gasto,Viajes,Viaje de fin de semana,5000.0,2025-11-18
+Gasto,Compras,Electrónica,3500.0,2025-11-23
+Gasto,Alimentación,Restaurantes,2500.0,2025-11-28
+Gasto,Vivienda,Renta,6000.0,2025-12-03
+Gasto,Servicios,Servicios básicos,1200.0,2025-12-06
+Deuda,Préstamo Personal,"Saldo: 35000.0, Pago mensual: 4500.0",35000.0,2025-08-10
+Deuda,Tarjeta de Crédito,"Saldo: 25000.0, Pago mensual: 5000.0",25000.0,2025-10-09

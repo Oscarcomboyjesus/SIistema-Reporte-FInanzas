@@ -1,0 +1,25 @@
+{
+  "fecha_prueba": "2025-10-07T16:27:57.486777",
+  "pruebas": [
+    {
+      "nombre": "Conexi\u00f3n MySQL",
+      "estado": "FALL\u00d3",
+      "timestamp": "2025-10-07T16:27:57.504737"
+    },
+    {
+      "nombre": "Calidad de Datos",
+      "estado": "FALL\u00d3",
+      "timestamp": "2025-10-07T16:27:57.505390"
+    },
+    {
+      "nombre": "Consultas Anal\u00edticas",
+      "estado": "FALL\u00d3",
+      "timestamp": "2025-10-07T16:27:57.505659"
+    },
+    {
+      "nombre": "Rendimiento",
+      "estado": "FALL\u00d3",
+      "timestamp": "2025-10-07T16:27:57.505907"
+    }
+  ]
+}

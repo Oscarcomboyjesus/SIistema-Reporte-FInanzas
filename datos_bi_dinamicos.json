@@ -1,0 +1,1285 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nombre": "Juan Pérez",
+      "edad": 28,
+      "ingresos": 15000,
+      "perfil_riesgo": "moderado"
+    },
+    {
+      "id": 2,
+      "nombre": "María González",
+      "edad": 35,
+      "ingresos": 25000,
+      "perfil_riesgo": "conservador"
+    },
+    {
+      "id": 3,
+      "nombre": "Carlos López",
+      "edad": 42,
+      "ingresos": 18000,
+      "perfil_riesgo": "agresivo"
+    },
+    {
+      "id": 4,
+      "nombre": "Ana Martínez",
+      "edad": 30,
+      "ingresos": 12000,
+      "perfil_riesgo": "conservador"
+    },
+    {
+      "id": 5,
+      "nombre": "Luis Rodríguez",
+      "edad": 26,
+      "ingresos": 8000,
+      "perfil_riesgo": "moderado"
+    }
+  ],
+  "transacciones": [
+    {
+      "id": 1,
+      "usuario": "Juan Pérez",
+      "categoria": "Educación",
+      "monto": 409.03,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:06:15",
+      "descripcion": "Gasto en Educación",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 2,
+      "usuario": "María González",
+      "categoria": "Salud",
+      "monto": 14695.1,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:07:45",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 3,
+      "usuario": "María González",
+      "categoria": "Ropa",
+      "monto": 8927.76,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:08:15",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 4,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Tecnología",
+      "monto": 1273.52,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:08:45",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 5,
+      "usuario": "María González",
+      "categoria": "Salud",
+      "monto": 1455.42,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:09:45",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 6,
+      "usuario": "Juan Pérez",
+      "categoria": "Salud",
+      "monto": 147.49,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:10:45",
+      "descripcion": "Gasto en Salud",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 7,
+      "usuario": "María González",
+      "categoria": "Ahorro",
+      "monto": 398.72,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:11:45",
+      "descripcion": "Gasto en Ahorro",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 8,
+      "usuario": "María González",
+      "categoria": "Educación",
+      "monto": 13333.97,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:12:15",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 9,
+      "usuario": "Carlos López",
+      "categoria": "Educación",
+      "monto": 907.15,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:12:45",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 10,
+      "usuario": "Carlos López",
+      "categoria": "Ahorro",
+      "monto": 380.02,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:13:15",
+      "descripcion": "Gasto en Ahorro",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 11,
+      "usuario": "Carlos López",
+      "categoria": "Ahorro",
+      "monto": 177.65,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:13:45",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 12,
+      "usuario": "Juan Pérez",
+      "categoria": "Ropa",
+      "monto": 63.8,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:14:46",
+      "descripcion": "Gasto en Ropa",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 13,
+      "usuario": "Ana Martínez",
+      "categoria": "Tecnología",
+      "monto": 10693.95,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:15:46",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 14,
+      "usuario": "Ana Martínez",
+      "categoria": "Ahorro",
+      "monto": 860.47,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:16:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 15,
+      "usuario": "Ana Martínez",
+      "categoria": "Ahorro",
+      "monto": 181.78,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:17:16",
+      "descripcion": "Gasto en Ahorro",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 16,
+      "usuario": "María González",
+      "categoria": "Salud",
+      "monto": 445.68,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:17:46",
+      "descripcion": "Gasto en Salud",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 17,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Transporte",
+      "monto": 538.45,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:18:16",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 18,
+      "usuario": "María González",
+      "categoria": "Ropa",
+      "monto": 501.88,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:18:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 19,
+      "usuario": "Juan Pérez",
+      "categoria": "Viajes",
+      "monto": 1350.91,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:19:16",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 20,
+      "usuario": "Ana Martínez",
+      "categoria": "Educación",
+      "monto": 100.12,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:19:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 21,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Ahorro",
+      "monto": 8823.13,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:21:16",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 22,
+      "usuario": "Juan Pérez",
+      "categoria": "Alimentación",
+      "monto": 432.09,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:21:46",
+      "descripcion": "Gasto en Alimentación",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 23,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Ropa",
+      "monto": 140.78,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:22:16",
+      "descripcion": "Gasto en Ropa",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 24,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Viajes",
+      "monto": 8142.07,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:23:46",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 25,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Tecnología",
+      "monto": 226.87,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:25:16",
+      "descripcion": "Gasto en Tecnología",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 26,
+      "usuario": "María González",
+      "categoria": "Tecnología",
+      "monto": 4445.9,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:26:16",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 27,
+      "usuario": "María González",
+      "categoria": "Entretenimiento",
+      "monto": 461.3,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:26:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 28,
+      "usuario": "María González",
+      "categoria": "Transporte",
+      "monto": 967.64,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:27:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 29,
+      "usuario": "María González",
+      "categoria": "Tecnología",
+      "monto": 290.24,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:28:16",
+      "descripcion": "Gasto en Tecnología",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 30,
+      "usuario": "Juan Pérez",
+      "categoria": "Ahorro",
+      "monto": 123.89,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:28:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 31,
+      "usuario": "Carlos López",
+      "categoria": "Entretenimiento",
+      "monto": 134.28,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:29:16",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 32,
+      "usuario": "Carlos López",
+      "categoria": "Tecnología",
+      "monto": 1681.57,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:29:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 33,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Tecnología",
+      "monto": 462.5,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:30:16",
+      "descripcion": "Gasto en Tecnología",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 34,
+      "usuario": "María González",
+      "categoria": "Transporte",
+      "monto": 12862.71,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:30:46",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 35,
+      "usuario": "María González",
+      "categoria": "Alimentación",
+      "monto": 81.45,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:31:16",
+      "descripcion": "Gasto en Alimentación",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 36,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Viajes",
+      "monto": 5456.98,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:31:46",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 37,
+      "usuario": "Ana Martínez",
+      "categoria": "Viajes",
+      "monto": 6795.43,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:32:16",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 38,
+      "usuario": "Ana Martínez",
+      "categoria": "Ropa",
+      "monto": 1891.79,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:32:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 39,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Salud",
+      "monto": 7258.04,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:33:16",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 40,
+      "usuario": "Juan Pérez",
+      "categoria": "Ropa",
+      "monto": 2445.27,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:34:16",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 41,
+      "usuario": "Carlos López",
+      "categoria": "Salud",
+      "monto": 30.92,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:34:46",
+      "descripcion": "Gasto en Salud",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 42,
+      "usuario": "María González",
+      "categoria": "Viajes",
+      "monto": 294.88,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:35:16",
+      "descripcion": "Gasto en Viajes",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 43,
+      "usuario": "Juan Pérez",
+      "categoria": "Transporte",
+      "monto": 2947.7,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:36:16",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 44,
+      "usuario": "Ana Martínez",
+      "categoria": "Alimentación",
+      "monto": 726.2,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:36:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 45,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Tecnología",
+      "monto": 788.05,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:37:16",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 46,
+      "usuario": "Juan Pérez",
+      "categoria": "Entretenimiento",
+      "monto": 1142.47,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:37:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 47,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Entretenimiento",
+      "monto": 2338.01,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:38:16",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 48,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Transporte",
+      "monto": 139.03,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:38:46",
+      "descripcion": "Gasto en Transporte",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 49,
+      "usuario": "María González",
+      "categoria": "Alimentación",
+      "monto": 1535.95,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:39:16",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 50,
+      "usuario": "Carlos López",
+      "categoria": "Entretenimiento",
+      "monto": 981.65,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:40:16",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 51,
+      "usuario": "Ana Martínez",
+      "categoria": "Ahorro",
+      "monto": 14866.49,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:41:46",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 52,
+      "usuario": "María González",
+      "categoria": "Ahorro",
+      "monto": 1960.22,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:42:16",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 53,
+      "usuario": "María González",
+      "categoria": "Ahorro",
+      "monto": 14577.71,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:43:16",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 54,
+      "usuario": "Juan Pérez",
+      "categoria": "Tecnología",
+      "monto": 3283.19,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:43:46",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 55,
+      "usuario": "Carlos López",
+      "categoria": "Ahorro",
+      "monto": 820.58,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:44:16",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 56,
+      "usuario": "Luis Rodríguez",
+      "categoria": "Salud",
+      "monto": 789.73,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:44:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 57,
+      "usuario": "Carlos López",
+      "categoria": "Transporte",
+      "monto": 4004.98,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:45:16",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 58,
+      "usuario": "Juan Pérez",
+      "categoria": "Viajes",
+      "monto": 38.05,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:45:46",
+      "descripcion": "Gasto en Viajes",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 59,
+      "usuario": "Ana Martínez",
+      "categoria": "Educación",
+      "monto": 10011.23,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:46:16",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 60,
+      "usuario": "Carlos López",
+      "categoria": "Entretenimiento",
+      "monto": 13331.88,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:47:46",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 61,
+      "usuario": "Juan Pérez",
+      "categoria": "Educación",
+      "monto": 4453.9,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:48:16",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 62,
+      "usuario": "Juan Pérez",
+      "categoria": "Salud",
+      "monto": 293.53,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:49:16",
+      "descripcion": "Gasto en Salud",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 63,
+      "usuario": "Juan Pérez",
+      "categoria": "Transporte",
+      "monto": 6545.69,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:49:46",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 64,
+      "usuario": "Juan Pérez",
+      "categoria": "Alimentación",
+      "monto": 882.3,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:50:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 65,
+      "usuario": "María González",
+      "categoria": "Transporte",
+      "monto": 230.74,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:51:16",
+      "descripcion": "Gasto en Transporte",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 66,
+      "usuario": "Juan Pérez",
+      "categoria": "Salud",
+      "monto": 6251.61,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:51:46",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 67,
+      "usuario": "Carlos López",
+      "categoria": "Vivienda",
+      "monto": 1841.29,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:52:16",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 68,
+      "usuario": "Ana Martínez",
+      "categoria": "Educación",
+      "monto": 8756.97,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:52:46",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 69,
+      "usuario": "Juan Pérez",
+      "categoria": "Salud",
+      "monto": 812.06,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:53:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 70,
+      "usuario": "Juan Pérez",
+      "categoria": "Vivienda",
+      "monto": 1811.73,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:54:16",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 71,
+      "usuario": "Carlos López",
+      "categoria": "Transporte",
+      "monto": 5862.2,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:54:46",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 72,
+      "usuario": "María González",
+      "categoria": "Transporte",
+      "monto": 631.8,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:55:16",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 73,
+      "usuario": "Carlos López",
+      "categoria": "Salud",
+      "monto": 1026.5,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:55:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 74,
+      "usuario": "Carlos López",
+      "categoria": "Salud",
+      "monto": 2888.74,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 16:56:16",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 75,
+      "usuario": "María González",
+      "categoria": "Alimentación",
+      "monto": 1228.32,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:56:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 76,
+      "usuario": "Carlos López",
+      "categoria": "Educación",
+      "monto": 32.08,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:57:16",
+      "descripcion": "Gasto en Educación",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 77,
+      "usuario": "Juan Pérez",
+      "categoria": "Vivienda",
+      "monto": 455.63,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:57:46",
+      "descripcion": "Gasto en Vivienda",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 4
+    },
+    {
+      "id": 78,
+      "usuario": "Carlos López",
+      "categoria": "Alimentación",
+      "monto": 645.98,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:58:16",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 1
+    },
+    {
+      "id": 79,
+      "usuario": "Carlos López",
+      "categoria": "Educación",
+      "monto": 64.89,
+      "tipo": "transferencia",
+      "fecha": "2025-10-08 16:58:46",
+      "descripcion": "Transferencia",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 80,
+      "usuario": "María González",
+      "categoria": "Viajes",
+      "monto": 182.97,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 16:59:16",
+      "descripcion": "Gasto en Viajes",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 81,
+      "usuario": "Ana Martínez",
+      "categoria": "Tecnología",
+      "monto": 11780.33,
+      "tipo": "ingreso",
+      "fecha": "2025-10-08 17:01:46",
+      "descripcion": "Salario",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 5
+    },
+    {
+      "id": 82,
+      "usuario": "María González",
+      "categoria": "Educación",
+      "monto": 285.74,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 17:02:16",
+      "descripcion": "Gasto en Educación",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    },
+    {
+      "id": 83,
+      "usuario": "María González",
+      "categoria": "Transporte",
+      "monto": 13.89,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 17:03:17",
+      "descripcion": "Gasto en Transporte",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 2
+    },
+    {
+      "id": 84,
+      "usuario": "María González",
+      "categoria": "Educación",
+      "monto": 255.67,
+      "tipo": "gasto",
+      "fecha": "2025-10-08 17:03:47",
+      "descripcion": "Gasto en Educación",
+      "clasificacion_ia": "clasificado_automaticamente",
+      "nivel_riesgo": 3
+    }
+  ],
+  "deudas": [],
+  "inversiones": [],
+  "alertas": [
+    {
+      "id": 1,
+      "usuario": "Ana Martínez",
+      "mensaje": "Nuevo gasto inusual detectado",
+      "timestamp": "2025-10-08 16:06:15",
+      "prioridad": "ALTA"
+    },
+    {
+      "id": 2,
+      "usuario": "Juan Pérez",
+      "mensaje": "Nuevo gasto inusual detectado",
+      "timestamp": "2025-10-08 16:06:45",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 3,
+      "usuario": "Carlos López",
+      "mensaje": "Oportunidad de inversión identificada",
+      "timestamp": "2025-10-08 16:12:45",
+      "prioridad": "BAJA"
+    },
+    {
+      "id": 4,
+      "usuario": "Ana Martínez",
+      "mensaje": "Recomendación de ahorro disponible",
+      "timestamp": "2025-10-08 16:13:45",
+      "prioridad": "ALTA"
+    },
+    {
+      "id": 5,
+      "usuario": "Carlos López",
+      "mensaje": "Recomendación de ahorro disponible",
+      "timestamp": "2025-10-08 16:14:46",
+      "prioridad": "ALTA"
+    },
+    {
+      "id": 6,
+      "usuario": "Juan Pérez",
+      "mensaje": "Nuevo gasto inusual detectado",
+      "timestamp": "2025-10-08 16:15:46",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 7,
+      "usuario": "Luis Rodríguez",
+      "mensaje": "Riesgo de default aumentado",
+      "timestamp": "2025-10-08 16:16:16",
+      "prioridad": "BAJA"
+    },
+    {
+      "id": 8,
+      "usuario": "María González",
+      "mensaje": "Riesgo de default aumentado",
+      "timestamp": "2025-10-08 16:17:16",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 9,
+      "usuario": "Luis Rodríguez",
+      "mensaje": "Riesgo de default aumentado",
+      "timestamp": "2025-10-08 16:18:46",
+      "prioridad": "BAJA"
+    },
+    {
+      "id": 10,
+      "usuario": "Juan Pérez",
+      "mensaje": "Recomendación de ahorro disponible",
+      "timestamp": "2025-10-08 16:19:46",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 11,
+      "usuario": "Luis Rodríguez",
+      "mensaje": "Riesgo de default aumentado",
+      "timestamp": "2025-10-08 16:21:46",
+      "prioridad": "ALTA"
+    },
+    {
+      "id": 12,
+      "usuario": "María González",
+      "mensaje": "Riesgo de default aumentado",
+      "timestamp": "2025-10-08 16:22:16",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 13,
+      "usuario": "Ana Martínez",
+      "mensaje": "Riesgo de default aumentado",
+      "timestamp": "2025-10-08 16:22:46",
+      "prioridad": "ALTA"
+    },
+    {
+      "id": 14,
+      "usuario": "Luis Rodríguez",
+      "mensaje": "Riesgo de default aumentado",
+      "timestamp": "2025-10-08 16:23:16",
+      "prioridad": "BAJA"
+    },
+    {
+      "id": 15,
+      "usuario": "Juan Pérez",
+      "mensaje": "Recomendación de ahorro disponible",
+      "timestamp": "2025-10-08 16:23:46",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 16,
+      "usuario": "Luis Rodríguez",
+      "mensaje": "Riesgo de default aumentado",
+      "timestamp": "2025-10-08 16:24:16",
+      "prioridad": "BAJA"
+    },
+    {
+      "id": 17,
+      "usuario": "Carlos López",
+      "mensaje": "Recomendación de ahorro disponible",
+      "timestamp": "2025-10-08 16:24:46",
+      "prioridad": "ALTA"
+    },
+    {
+      "id": 18,
+      "usuario": "Juan Pérez",
+      "mensaje": "Nuevo gasto inusual detectado",
+      "timestamp": "2025-10-08 16:28:16",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 19,
+      "usuario": "María González",
+      "mensaje": "Patrón de gastos anómalo",
+      "timestamp": "2025-10-08 16:28:46",
+      "prioridad": "BAJA"
+    },
+    {
+      "id": 20,
+      "usuario": "Luis Rodríguez",
+      "mensaje": "Patrón de gastos anómalo",
+      "timestamp": "2025-10-08 16:29:16",
+      "prioridad": "BAJA"
+    },
+    {
+      "id": 21,
+      "usuario": "Luis Rodríguez",
+      "mensaje": "Recomendación de ahorro disponible",
+      "timestamp": "2025-10-08 16:30:46",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 22,
+      "usuario": "Ana Martínez",
+      "mensaje": "Nuevo gasto inusual detectado",
+      "timestamp": "2025-10-08 16:31:46",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 23,
+      "usuario": "Luis Rodríguez",
+      "mensaje": "Patrón de gastos anómalo",
+      "timestamp": "2025-10-08 16:32:46",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 24,
+      "usuario": "Luis Rodríguez",
+      "mensaje": "Patrón de gastos anómalo",
+      "timestamp": "2025-10-08 16:33:16",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 25,
+      "usuario": "Carlos López",
+      "mensaje": "Oportunidad de inversión identificada",
+      "timestamp": "2025-10-08 16:33:46",
+      "prioridad": "BAJA"
+    },
+    {
+      "id": 26,
+      "usuario": "Carlos López",
+      "mensaje": "Nuevo gasto inusual detectado",
+      "timestamp": "2025-10-08 16:34:16",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 27,
+      "usuario": "Juan Pérez",
+      "mensaje": "Riesgo de default aumentado",
+      "timestamp": "2025-10-08 16:35:46",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 28,
+      "usuario": "Luis Rodríguez",
+      "mensaje": "Recomendación de ahorro disponible",
+      "timestamp": "2025-10-08 16:38:16",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 29,
+      "usuario": "Juan Pérez",
+      "mensaje": "Nuevo gasto inusual detectado",
+      "timestamp": "2025-10-08 16:39:46",
+      "prioridad": "BAJA"
+    },
+    {
+      "id": 30,
+      "usuario": "Juan Pérez",
+      "mensaje": "Riesgo de default aumentado",
+      "timestamp": "2025-10-08 16:40:46",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 31,
+      "usuario": "María González",
+      "mensaje": "Recomendación de ahorro disponible",
+      "timestamp": "2025-10-08 16:43:16",
+      "prioridad": "ALTA"
+    },
+    {
+      "id": 32,
+      "usuario": "Luis Rodríguez",
+      "mensaje": "Recomendación de ahorro disponible",
+      "timestamp": "2025-10-08 16:44:46",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 33,
+      "usuario": "Ana Martínez",
+      "mensaje": "Nuevo gasto inusual detectado",
+      "timestamp": "2025-10-08 16:46:16",
+      "prioridad": "ALTA"
+    },
+    {
+      "id": 34,
+      "usuario": "Ana Martínez",
+      "mensaje": "Oportunidad de inversión identificada",
+      "timestamp": "2025-10-08 16:48:16",
+      "prioridad": "ALTA"
+    },
+    {
+      "id": 35,
+      "usuario": "Ana Martínez",
+      "mensaje": "Nuevo gasto inusual detectado",
+      "timestamp": "2025-10-08 16:48:46",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 36,
+      "usuario": "Luis Rodríguez",
+      "mensaje": "Riesgo de default aumentado",
+      "timestamp": "2025-10-08 16:49:16",
+      "prioridad": "BAJA"
+    },
+    {
+      "id": 37,
+      "usuario": "Juan Pérez",
+      "mensaje": "Riesgo de default aumentado",
+      "timestamp": "2025-10-08 16:52:16",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 38,
+      "usuario": "Juan Pérez",
+      "mensaje": "Patrón de gastos anómalo",
+      "timestamp": "2025-10-08 16:52:46",
+      "prioridad": "ALTA"
+    },
+    {
+      "id": 39,
+      "usuario": "Ana Martínez",
+      "mensaje": "Patrón de gastos anómalo",
+      "timestamp": "2025-10-08 16:53:16",
+      "prioridad": "ALTA"
+    },
+    {
+      "id": 40,
+      "usuario": "Luis Rodríguez",
+      "mensaje": "Patrón de gastos anómalo",
+      "timestamp": "2025-10-08 16:53:46",
+      "prioridad": "BAJA"
+    },
+    {
+      "id": 41,
+      "usuario": "María González",
+      "mensaje": "Riesgo de default aumentado",
+      "timestamp": "2025-10-08 16:56:16",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 42,
+      "usuario": "Juan Pérez",
+      "mensaje": "Recomendación de ahorro disponible",
+      "timestamp": "2025-10-08 16:57:16",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 43,
+      "usuario": "Luis Rodríguez",
+      "mensaje": "Nuevo gasto inusual detectado",
+      "timestamp": "2025-10-08 16:57:46",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 44,
+      "usuario": "Juan Pérez",
+      "mensaje": "Oportunidad de inversión identificada",
+      "timestamp": "2025-10-08 17:00:16",
+      "prioridad": "MEDIA"
+    },
+    {
+      "id": 45,
+      "usuario": "Luis Rodríguez",
+      "mensaje": "Patrón de gastos anómalo",
+      "timestamp": "2025-10-08 17:02:16",
+      "prioridad": "ALTA"
+    }
+  ],
+  "recomendaciones": []
+}

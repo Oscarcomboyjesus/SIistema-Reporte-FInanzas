@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación BI – FinFlow Objetivo</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #0ea5e9;
+      --accent: #22c55e;
+      --bg: #f5f7fb;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Manrope", "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, var(--bg) 0%, #ffffff 60%);
+      color: var(--text);
+    }
+
+    header {
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.9), rgba(14, 165, 233, 0.75));
+      color: #fff;
+      padding: 60px 5vw 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -20%;
+      width: 55vw;
+      height: 55vw;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      filter: blur(8px);
+    }
+
+    header h1 {
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+      max-width: 680px;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      gap: 24px;
+      padding: 14px 5vw;
+      z-index: 10;
+      overflow-x: auto;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--primary);
+    }
+
+    section {
+      padding: 64px 5vw;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      scroll-margin-top: 90px;
+    }
+
+    section h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    section h2 span {
+      font-size: 1rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    section p.lead {
+      color: var(--muted);
+      max-width: 720px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 22px 45px -30px rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+    }
+
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      color: var(--primary);
+      padding: 4px 12px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    ul, ol {
+      padding-left: 18px;
+      margin: 0 0 12px;
+      line-height: 1.6;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, rgba(37, 99, 235, 0.12), rgba(14, 165, 233, 0.08));
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin: 24px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 5vw 48px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      header,
+      nav,
+      section {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FinFlow Objetivo • Proyecto BI Financiero 360°</h1>
+    <p>
+      Plataforma integral de inteligencia de negocios para un neobanco latinoamericano.
+      Combina automatización ETL con KNIME, modelos OLAP sobre Apache Kylin, dashboards en Apache Superset
+      y una interfaz Streamlit que entrega recomendaciones financieras inmediatas.
+    </p>
+  </header>
+
+  <nav>
+    <a href="#planeacion">1 · Planeación</a>
+    <a href="#investigacion">2 · Investigación</a>
+    <a href="#requerimientos">3 · Requerimientos</a>
+    <a href="#arquitectura">4 · Arquitectura</a>
+    <a href="#etl">5 · ETL y Calidad</a>
+    <a href="#olap">6 · Modelado OLAP</a>
+    <a href="#visualizacion">7 · Visualización</a>
+    <a href="#innovacion">8 · Innovación</a>
+    <a href="#agil">9 · Trabajo Ágil</a>
+    <a href="#documentacion">10 · Documentación</a>
+    <a href="#impacto">11 · Impacto Profesional</a>
+  </nav>
+
+  <section id="planeacion">
+    <h2><span>01</span> Planeación Estratégica del Proyecto BI</h2>
+    <p class="lead">
+      El objetivo central es anticipar riesgos de sobreendeudamiento, clasificar gastos en segundos
+      y recomendar estrategias de ahorro e inversión que aumenten la rentabilidad y la fidelización del cliente.
+    </p>
+    <div class="grid two">
+      <article class="card">
+        <h3>KPIs alineados al negocio</h3>
+        <ul>
+          <li><strong>Ratio deuda/ingreso</strong> con alertas automáticas.</li>
+          <li><strong>Flujo neto mensual</strong> y proyección a 3 meses.</li>
+          <li><strong>Alertas atendidas</strong> y conversión a productos de inversión.</li>
+          <li><strong>NPS financiero</strong> por autoatención y guidance.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Impacto esperado (ROI / eficiencia)</h3>
+        <ul>
+          <li>Reducción de 18&nbsp;% en morosidad por alertas tempranas.</li>
+          <li>Incremento del 12&nbsp;% en ventas cruzadas de inversión.</li>
+          <li>Mejora del 20&nbsp;% en satisfacción de clientes (NPS).</li>
+          <li>Automatización de análisis para analistas BI (ahorro 30 horas/mes).</li>
+        </ul>
+      </article>
+    </div>
+    <div class="highlight">
+      Caso simulado: neobanco retail latinoamericano con portafolio de tarjetas, préstamos personales y metas de ahorro.
+      Los datos de ejemplo reproducen comportamientos reales de gasto, riesgo y uso de productos.
+    </div>
+  </section>
+
+  <section id="investigacion">
+    <h2><span>02</span> Investigación y Análisis Contextual</h2>
+    <p class="lead">
+      La solución se inspira en tendencias globales de inteligencia financiera combinando IA, operaciones en la nube y marcos DataOps.
+    </p>
+    <div class="grid two">
+      <article class="card">
+        <h3>Tendencias clave</h3>
+        <ul>
+          <li>Clasificación asistida por IA generativa para gastos y alertas.</li>
+          <li>Adopción de BI nativo cloud (Kylin + Superset sobre contenedores).</li>
+          <li>Prácticas DataOps para despliegues continuos de pipelines KNIME.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Fuentes de datos evaluadas</h3>
+        <ul>
+          <li>Core bancario (MySQL transaccional).</li>
+          <li>APIs CNBV/INEGI y Banxico para indicadores macro.</li>
+          <li>Open Banking y burós de crédito para scoring.</li>
+          <li>Validación de frescura (&lt;24 h), cobertura (&gt;95&nbsp;%) y costo.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="highlight">
+      Ética y privacidad: tokenización de identificadores, segregación de entornos, cumplimiento LFPDPPP y GDPR, retención máxima de 5 años.
+    </div>
+  </section>
+
+  <section id="requerimientos">
+    <h2><span>03</span> Requerimientos y Diseño Conceptual</h2>
+    <p class="lead">
+      Se levantaron necesidades con stakeholders (gerencia de riesgo, analistas BI y clientes finales) priorizando visibilidad diaria y asesoría automática.
+    </p>
+    <article class="card">
+      <span class="tag">Procesos y roles</span>
+      <ul>
+        <li>Roles: Cliente, Analista BI, Gerente de Riesgo, Administrador.</li>
+        <li>Casos de uso: registrar movimientos, evaluar endeudamiento, recomendar inversión y simular ahorro.</li>
+        <li>KPIs funcionales divididos en panel ejecutivo (macro) y panel táctico (detalle por cliente).</li>
+      </ul>
+    </article>
+    <div class="highlight">
+      La interfaz Streamlit “FinFlow Objetivo” guía al usuario en cinco pasos: Persona → Movimiento → Compromiso → Meta → Dashboard &amp; Proyección.
+    </div>
+  </section>
+
+  <section id="arquitectura">
+    <h2><span>04</span> Arquitectura de Datos y Justificación Tecnológica</h2>
+    <p class="lead">
+      Se adopta una arquitectura híbrida DWH + componentes cloud-ready para maximizar rendimiento analítico y flexibilidad de despliegue.
+    </p>
+    <article class="card">
+      <span class="tag">Stack tecnológico</span>
+      <ul>
+        <li><strong>MySQL</strong> como repositorio transaccional y Data Warehouse (`dw_financial`).</li>
+        <li><strong>KNIME</strong> para ETL visual reproducible.</li>
+        <li><strong>Apache Kylin</strong> para consultas OLAP sub-segundo sobre cubos.</li>
+        <li><strong>Apache Superset</strong> como capa de visualización ejecutiva.</li>
+        <li><strong>Streamlit</strong> para front dinámico y recomendaciones inmediatas.</li>
+      </ul>
+    </article>
+    <div class="grid two" style="margin-top:20px;">
+      <article class="card">
+        <h3>Capas de datos</h3>
+        <ul>
+          <li><strong>Raw</strong>: ingesta directa de ODS y APIs.</li>
+          <li><strong>Procesada</strong>: reglas KNIME, validaciones y normalización.</li>
+          <li><strong>Semántica</strong>: cubos Kylin / modelos OLAP.</li>
+          <li><strong>Visualización</strong>: Superset + Streamlit, conectados al DWH.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Razonamiento</h3>
+        <p>
+          La elección de herramientas open-source permite controlar costos, personalizar la experiencia y soportar un crecimiento futuro en la nube.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section id="etl">
+    <h2><span>05</span> Procesos ETL y Calidad de Datos</h2>
+    <p class="lead">
+      Los pipelines se automatizan con KNIME y prácticas DataOps para garantizar puntualidad y confiabilidad.
+    </p>
+    <div class="grid two">
+      <article class="card">
+        <h3>Extracción &amp; Transformación</h3>
+        <ul>
+          <li>Ingesta incremental desde MySQL y archivos externos.</li>
+          <li>Clasificación IA de gastos y normalización de diccionarios.</li>
+          <li>Enriquecimiento con indicadores macroeconómicos.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Calidad &amp; Automatización</h3>
+        <ul>
+          <li>Jobs orquestados (cron/Airflow) con versionado Git.</li>
+          <li>Validación con Great Expectations y reconciliación de totales.</li>
+          <li>Trazabilidad end-to-end para auditorías.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="olap">
+    <h2><span>06</span> Modelado Multidimensional y OLAP</h2>
+    <p class="lead">
+      El DWH se estructura con hechos y dimensiones que habilitan análisis detallados y jerarquías naturales.
+    </p>
+    <div class="grid two">
+      <article class="card">
+        <h3>Tablas de hechos</h3>
+        <ul>
+          <li><strong>fact_transacciones</strong>: granularidad diaria por operación.</li>
+          <li><strong>fact_deudas</strong>: saldos y pagos mensuales.</li>
+          <li><strong>fact_metas</strong>: seguimiento de aportes planeados.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Dimensiones y jerarquías</h3>
+        <ul>
+          <li>Tiempo (día → mes → trimestre → año).</li>
+          <li>Usuario (segmento, perfil de riesgo).</li>
+          <li>Categoría (tipo de gasto/ingreso, clasificación IA).</li>
+        </ul>
+      </article>
+    </div>
+    <div class="highlight">
+      Cubos OLAP creados: <strong>FlujoFinanciero</strong>, <strong>Endeudamiento</strong> y <strong>MetasAhorro</strong>, optimizados en Apache Kylin.
+    </div>
+  </section>
+
+  <section id="visualizacion">
+    <h2><span>07</span> Visualización, Storytelling y UX</h2>
+    <p class="lead">
+      La narrativa de datos guía al usuario desde el diagnóstico hasta la acción con pantallas claras y recomendaciones contextualizadas.
+    </p>
+    <div class="grid two">
+      <article class="card">
+        <h3>Diseño de dashboards</h3>
+        <ul>
+          <li>Panel ejecutivo en Superset (overview, alertas, KPIs).</li>
+          <li>Streamlit con flujo guiado y simulaciones interactivas.</li>
+          <li>Uso consistente de colores (azul ingresos, naranja gastos, verde recomendaciones).</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Storytelling aplicado</h3>
+        <ul>
+          <li>Contexto → Conflicto → Resolución (estado actual, riesgo, acción).</li>
+          <li>CTA claros para analistas y clientes.</li>
+          <li>Design system limpio, con tipografía Manrope y componentes responsivos.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="innovacion">
+    <h2><span>08</span> Innovación y Herramientas Emergentes</h2>
+    <p class="lead">
+      El proyecto incorpora análisis predictivo y segmentación para mejorar la toma de decisiones financiera.
+    </p>
+    <div class="grid two">
+      <article class="card">
+        <h3>Uso de IA / ML</h3>
+        <ul>
+          <li>Random Forest para clasificación automática de gastos.</li>
+          <li>Regresión lineal para proyección de flujo de caja.</li>
+          <li>K-Means para segmentar perfiles de usuario.</li>
+          <li>Detección de anomalías para alertas de sobreendeudamiento.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Integración cloud &amp; automatización</h3>
+        <p>
+          Arquitectura compatible con despliegues en contenedores y pipelines DataOps,
+          permitiendo escalar en la nube sin cambios estructurales.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section id="agil">
+    <h2><span>09</span> Trabajo Colaborativo y Gestión Ágil</h2>
+    <p class="lead">
+      La implementación siguió sprints de dos semanas con ceremonias Scrum y tablero Kanban para visibilidad continua.
+    </p>
+    <article class="card">
+      <span class="tag">Roles y dinámica</span>
+      <ul>
+        <li>Product Owner: representante del banco.</li>
+        <li>Scrum Master: líder BI.</li>
+        <li>Equipo: Data Engineer, BI Analyst, QA, Diseñador UX.</li>
+        <li>Retroalimentaciones documentadas y acuerdos de mejora continua.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="documentacion">
+    <h2><span>10</span> Comunicación y Documentación</h2>
+    <p class="lead">
+      Se entregó un paquete completo con informes técnicos, diagramas y scripts reproducibles.
+    </p>
+    <div class="grid two">
+      <article class="card">
+        <h3>Material generado</h3>
+        <ul>
+          <li>Manual de implementación (scripts `install_*.sh`).</li>
+          <li>Documentación funcional y técnica integrada a esta presentación.</li>
+          <li>Pruebas de integración (`07_test_integration.py`).</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Argumentación y ética</h3>
+        <ul>
+          <li>Selección tecnológica por rendimiento, costo y escalabilidad.</li>
+          <li>Políticas de privacidad y gobierno de datos explícitas.</li>
+          <li>Reflexión sobre lecciones aprendidas y mejoras futuras.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="impacto">
+    <h2><span>11</span> Impacto Profesional y Empleabilidad</h2>
+    <p class="lead">
+      El caso demuestra competencias completas de Data Analyst, BI Developer y Data Engineer aplicables en la industria financiera.
+    </p>
+    <article class="card">
+      <span class="tag">Relevancia para el sector</span>
+      <ul>
+        <li>Cubierta la cadena completa de valor BI (ingesta → modelo → visualización).</li>
+        <li>Buenas prácticas industriales: versionado, ambientes segregados, monitoreo.</li>
+        <li>Preparación para roles en bancos, fintech y consultoras.</li>
+      </ul>
+    </article>
+    <div class="highlight">
+      FinFlow Objetivo se posiciona como una solución BI integral que ofrece decisiones basadas en datos y asesoría personalizada,
+      reforzando la resiliencia y rentabilidad del neobanco.
+    </div>
+  </section>
+
+  <footer>
+    Presentación generada para demostrar la visión integral del proyecto BI FinFlow Objetivo.  
+    Adaptable a entrega ejecutiva o académica.
+  </footer>
+</body>
+</html>
+

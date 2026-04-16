@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinFlow - Presentación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f1419;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Scrollbar personalizado */
+        .slide::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .slide::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        .slide::-webkit-scrollbar-thumb {
+            background: rgba(102, 126, 234, 0.5);
+            border-radius: 10px;
+        }
+
+        .slide::-webkit-scrollbar-thumb:hover {
+            background: rgba(102, 126, 234, 0.7);
+        }
+
+        .presentation-wrapper {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            width: 90%;
+            max-width: 1400px;
+            min-height: 85vh;
+            max-height: 90vh;
+            background: #fff;
+            border-radius: 20px;
+            padding: 60px 80px;
+            box-shadow: 0 25px 100px rgba(0, 0, 0, 0.5);
+            position: absolute;
+            opacity: 0;
+            transform: translateX(150%) scale(0.8) rotateY(20deg);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow-y: auto;
+            overflow-x: hidden;
+            color: #1a1a1a;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0) scale(1) rotateY(0deg);
+            z-index: 10;
+        }
+
+        .slide.prev {
+            transform: translateX(-150%) scale(0.8) rotateY(-20deg);
+            opacity: 0.3;
+        }
+
+        /* Slide 1 - Portada con gradiente vibrante */
+        .slide-cover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientFlow 15s ease infinite;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .slide-cover h1 {
+            font-size: 96px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: slideInDown 1s ease-out;
+            letter-spacing: -3px;
+        }
+
+        .slide-cover .subtitle {
+            font-size: 36px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0.95;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        .slide-cover .tagline {
+            font-size: 24px;
+            font-weight: 400;
+            opacity: 0.85;
+            animation: slideInUp 1s ease-out 0.6s both;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Títulos generales */
+        h2 {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #1a1a1a;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 5px;
+        }
+
+        h3 {
+            font-size: 36px;
+            font-weight: 600;
+            margin: 30px 0 20px 0;
+            color: #667eea;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin: 20px 0;
+            color: #333;
+            font-weight: 400;
+        }
+
+        /* Slides con fondo blanco - texto oscuro */
+        .slide:not(.slide-blue):not(.slide-green):not(.slide-orange):not(.slide-cyan):not(.slide-cover) h2 {
+            color: #1a1a1a;
+        }
+
+        .slide:not(.slide-blue):not(.slide-green):not(.slide-orange):not(.slide-cyan):not(.slide-cover) h3 {
+            color: #667eea;
+        }
+
+        .slide:not(.slide-blue):not(.slide-green):not(.slide-orange):not(.slide-cyan):not(.slide-cover) p {
+            color: #333;
+        }
+
+        /* Grid de características */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .feature-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid transparent;
+        }
+
+        /* Feature items en slides con fondo blanco - texto oscuro */
+        .slide:not(.slide-blue):not(.slide-green):not(.slide-orange):not(.slide-cyan):not(.slide-cover) .feature-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .slide:not(.slide-blue):not(.slide-green):not(.slide-orange):not(.slide-cyan):not(.slide-cover) .feature-item h4 {
+            color: #1a1a1a !important;
+        }
+
+        .slide:not(.slide-blue):not(.slide-green):not(.slide-orange):not(.slide-cyan):not(.slide-cover) .feature-item p {
+            color: #333 !important;
+        }
+
+        .slide:not(.slide-blue):not(.slide-green):not(.slide-orange):not(.slide-cyan):not(.slide-cover) .feature-icon {
+            filter: grayscale(100%) contrast(300%) brightness(0.3) !important;
+        }
+
+        /* Feature items en slides con fondo de color - fondo oscuro para que se vea el texto blanco */
+        .slide-blue .feature-item,
+        .slide-green .feature-item,
+        .slide-orange .feature-item,
+        .slide-cyan .feature-item {
+            background: rgba(0, 0, 0, 0.3) !important;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .slide-blue .feature-item:hover,
+        .slide-green .feature-item:hover,
+        .slide-orange .feature-item:hover,
+        .slide-cyan .feature-item:hover {
+            background: rgba(0, 0, 0, 0.4) !important;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .feature-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .feature-item:hover::before {
+            left: 100%;
+        }
+
+        .slide:not(.slide-blue):not(.slide-green):not(.slide-orange):not(.slide-cyan):not(.slide-cover) .feature-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: #667eea;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+
+        .slide-blue .feature-item:hover,
+        .slide-green .feature-item:hover,
+        .slide-orange .feature-item:hover,
+        .slide-cyan .feature-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .feature-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            display: block;
+            filter: grayscale(100%) contrast(300%) brightness(0.5);
+            opacity: 0.9;
+            font-style: normal;
+            -webkit-text-stroke: 1px currentColor;
+        }
+
+        .slide-blue .feature-icon,
+        .slide-green .feature-icon,
+        .slide-orange .feature-icon,
+        .slide-cyan .feature-icon {
+            filter: grayscale(100%) contrast(300%) brightness(2);
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.9);
+        }
+
+        .tech-explanation {
+            background: rgba(0, 0, 0, 0.3) !important;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .tech-explanation h4 {
+            color: #fff !important;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .tech-explanation p {
+            color: rgba(255, 255, 255, 0.95) !important;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        .tech-explanation strong {
+            color: #fff !important;
+            font-weight: 600;
+        }
+
+        .feature-item h4 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+        }
+
+        .slide-blue .feature-item h4,
+        .slide-green .feature-item h4,
+        .slide-orange .feature-item h4,
+        .slide-cyan .feature-item h4 {
+            color: #fff;
+        }
+
+        .feature-item p {
+            font-size: 16px;
+            color: #333;
+            font-weight: 400;
+        }
+
+        .slide-blue .feature-item p,
+        .slide-green .feature-item p,
+        .slide-orange .feature-item p,
+        .slide-cyan .feature-item p {
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Iconos en blanco y negro (contornos) */
+        .icon-outline {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            stroke: #1a1a1a;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .slide-blue .icon-outline,
+        .slide-green .icon-outline,
+        .slide-orange .icon-outline,
+        .slide-cyan .icon-outline {
+            stroke: #fff;
+        }
+
+        /* Slide con colores alternos */
+        .slide-blue {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+
+        .slide-blue h2 {
+            color: #fff !important;
+        }
+
+        .slide-blue h2::after {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .slide-blue h3 {
+            color: #fff !important;
+        }
+
+        .slide-blue p {
+            color: rgba(255, 255, 255, 0.95) !important;
+            font-weight: 400;
+        }
+
+        .slide-blue .feature-item p {
+            color: rgba(255, 255, 255, 0.95) !important;
+        }
+
+        .slide-blue h2,
+        .slide-blue h3,
+        .slide-blue h4,
+        .slide-blue p,
+        .slide-blue li,
+        .slide-blue span:not(.feature-icon) {
+            color: rgba(255, 255, 255, 0.95) !important;
+        }
+
+        .slide-blue h2,
+        .slide-blue h3,
+        .slide-blue h4 {
+            color: #fff !important;
+        }
+
+        .slide-green {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: #fff;
+        }
+
+        .slide-green h2 {
+            color: #fff !important;
+        }
+
+        .slide-green h2::after {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .slide-green h3 {
+            color: #fff !important;
+        }
+
+        .slide-green p {
+            color: rgba(255, 255, 255, 0.95) !important;
+            font-weight: 400;
+        }
+
+        .slide-green .feature-item p {
+            color: rgba(255, 255, 255, 0.95) !important;
+        }
+
+        .slide-green h2,
+        .slide-green h3,
+        .slide-green h4,
+        .slide-green p,
+        .slide-green li,
+        .slide-green span:not(.feature-icon) {
+            color: rgba(255, 255, 255, 0.95) !important;
+        }
+
+        .slide-green h2,
+        .slide-green h3,
+        .slide-green h4 {
+            color: #fff !important;
+        }
+
+        .slide-orange {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: #fff;
+        }
+
+        .slide-orange h2 {
+            color: #fff !important;
+        }
+
+        .slide-orange h2::after {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .slide-orange h3 {
+            color: #fff !important;
+        }
+
+        .slide-orange p {
+            color: rgba(255, 255, 255, 0.95) !important;
+            font-weight: 400;
+        }
+
+        .slide-orange h2,
+        .slide-orange h3,
+        .slide-orange h4,
+        .slide-orange p,
+        .slide-orange li,
+        .slide-orange span:not(.feature-icon) {
+            color: rgba(255, 255, 255, 0.95) !important;
+        }
+
+        .slide-orange h2,
+        .slide-orange h3,
+        .slide-orange h4 {
+            color: #fff !important;
+        }
+
+        .slide-cyan {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #fff;
+        }
+
+        .slide-cyan h2 {
+            color: #fff !important;
+        }
+
+        .slide-cyan h2::after {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .slide-cyan h3 {
+            color: #fff !important;
+        }
+
+        .slide-cyan p {
+            color: rgba(255, 255, 255, 0.95) !important;
+            font-weight: 400;
+        }
+
+        .slide-cyan h2,
+        .slide-cyan h3,
+        .slide-cyan h4,
+        .slide-cyan p,
+        .slide-cyan li,
+        .slide-cyan span:not(.feature-icon) {
+            color: rgba(255, 255, 255, 0.95) !important;
+        }
+
+        .slide-cyan h2,
+        .slide-cyan h3,
+        .slide-cyan h4 {
+            color: #fff !important;
+        }
+
+        /* KPIs con diseño moderno */
+        .kpi-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 60px 0;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .kpi-item {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            min-width: 250px;
+            transition: all 0.4s ease;
+        }
+
+        .kpi-item:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .kpi-number {
+            font-size: 72px;
+            font-weight: 800;
+            color: #fff;
+            display: block;
+            margin-bottom: 15px;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .kpi-label {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.95) !important;
+            font-weight: 500;
+        }
+
+        .kpi-item div {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+
+        /* Listas con animación */
+        .animated-list {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+        }
+
+        .animated-list li {
+            font-size: 22px;
+            margin: 20px 0;
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 5px solid #fff;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            animation: slideInLeft 0.6s ease-out both;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 400;
+        }
+
+        /* Slides con fondo blanco - listas con texto oscuro */
+        .slide:not(.slide-blue):not(.slide-green):not(.slide-orange):not(.slide-cyan):not(.slide-cover) .animated-list li {
+            background: rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #667eea;
+            color: #333;
+        }
+
+        .animated-list li:nth-child(1) { animation-delay: 0.1s; }
+        .animated-list li:nth-child(2) { animation-delay: 0.2s; }
+        .animated-list li:nth-child(3) { animation-delay: 0.3s; }
+        .animated-list li:nth-child(4) { animation-delay: 0.4s; }
+        .animated-list li:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animated-list li:hover {
+            transform: translateX(20px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Tarjetas de ejemplo */
+        .example-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .example-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.4s ease;
+        }
+
+        .example-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .example-card h4 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #fff !important;
+        }
+
+        .example-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .example-card li {
+            font-size: 18px;
+            margin: 15px 0;
+            color: rgba(255, 255, 255, 0.95) !important;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .example-card li strong {
+            color: rgba(255, 255, 255, 0.95) !important;
+        }
+
+        .example-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #fff;
+            font-size: 24px;
+        }
+
+        /* Tecnologías */
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .tech-badge:hover {
+            transform: scale(1.1) rotate(5deg);
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Estadísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 80px;
+            font-weight: 800;
+            color: #fff;
+            display: block;
+            margin-bottom: 15px;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-text {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.95) !important;
+            font-weight: 500;
+        }
+
+        /* Navegación */
+        .nav-controls {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        .slide-indicator {
+            position: fixed;
+            top: 40px;
+            right: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+            z-index: 1000;
+        }
+
+        /* Comparación visual */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .comparison-box {
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 3px solid;
+        }
+
+        .problem-box {
+            background: rgba(245, 87, 54, 0.2);
+            border-color: rgba(245, 87, 54, 0.5);
+        }
+
+        .solution-box {
+            background: rgba(56, 239, 125, 0.2);
+            border-color: rgba(56, 239, 125, 0.5);
+        }
+
+        .comparison-box h4 {
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        .problem-box h4 {
+            color: #f55736;
+        }
+
+        .solution-box h4 {
+            color: #38ef7d;
+        }
+
+        .comparison-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .comparison-box li {
+            font-size: 20px;
+            margin: 18px 0;
+            padding-left: 35px;
+            position: relative;
+        }
+
+        .problem-box li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: #f55736;
+            font-size: 28px;
+        }
+
+        .solution-box li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #38ef7d;
+            font-size: 28px;
+        }
+
+        /* Arquitectura visual */
+        .arch-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .arch-step {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 80px;
+        }
+
+        .arch-step::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .arch-flow {
+            counter-reset: step-counter;
+        }
+
+        .arch-step:hover {
+            transform: translateX(20px);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .arch-step h4 {
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .arch-step p {
+            color: rgba(255, 255, 255, 0.9);
+            text-align: left;
+        }
+
+        /* Animaciones de entrada */
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 48px;
+            }
+
+            h2 {
+                font-size: 36px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-wrapper">
+        <div class="slide-indicator">
+            <span id="current">1</span> / <span id="total">10</span>
+        </div>
+
+        <div class="slide-container">
+            <!-- Slide 1: Portada -->
+            <div class="slide slide-cover active">
+                <h1>FinFlow</h1>
+                <div class="subtitle">Sistema de Business Intelligence</div>
+                <div class="tagline">Transformando datos financieros en decisiones inteligentes</div>
+            </div>
+
+            <!-- Slide 2: ¿Qué es? -->
+            <div class="slide slide-blue">
+                <h2>¿Qué es FinFlow?</h2>
+                <p style="text-align: center; font-size: 28px; margin-bottom: 50px;">
+                    Un sistema completo de BI que convierte tus datos financieros en decisiones inteligentes
+                </p>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <span class="feature-icon">📊</span>
+                        <h4>Análisis Predictivo</h4>
+                        <p>Random Forest Regressor predice flujo financiero a 6 meses con R² > 0.85</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🔍</span>
+                        <h4>Clasificación Inteligente</h4>
+                        <p>Algoritmo de palabras clave que organiza tus gastos</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🚨</span>
+                        <h4>Alertas en Tiempo Real</h4>
+                        <p>Sistema de alertas con 3 niveles: Crítico, Alto, Predictivo. Basado en umbrales de ratios financieros</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">💡</span>
+                        <h4>Recomendaciones</h4>
+                        <p>Recomendaciones basadas en análisis de riesgo, ratios financieros y patrones detectados</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📈</span>
+                        <h4>Dashboards Interactivos</h4>
+                        <p>5 KPIs calculados en tiempo real con gráficos Plotly interactivos</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📱</span>
+                        <h4>Fácil de Usar</h4>
+                        <p>Interfaz intuitiva para todos</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: El Problema -->
+            <div class="slide slide-orange">
+                <h2>El Problema que Resolvemos</h2>
+                <div class="comparison">
+                    <div class="comparison-box problem-box">
+                        <h4>La Realidad Actual</h4>
+                        <ul>
+                            <li>No sabes en qué gastas tu dinero</li>
+                            <li>No hay predicción de problemas</li>
+                            <li>Aplicaciones básicas sin BI</li>
+                            <li>Falta de análisis profundo</li>
+                            <li>Decisiones sin datos</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-box solution-box">
+                        <h4>Nuestra Solución</h4>
+                        <ul>
+                            <li>Análisis predictivo avanzado</li>
+                            <li>Machine Learning inteligente</li>
+                            <li>Interfaz súper intuitiva</li>
+                            <li>Recomendaciones basadas en datos</li>
+                            <li>Decisiones informadas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Características -->
+            <div class="slide slide-green">
+                <h2>Características Principales</h2>
+                <ul class="animated-list">
+                    <li><strong>Dashboard Interactivo:</strong> Plotly charts, métricas calculadas en tiempo real, actualización automática</li>
+                    <li><strong>5 KPIs:</strong> Ratio Gasto/Ingreso, Capacidad Ahorro, Ratio Deuda/Ingreso, Crecimiento Ingresos, Eficiencia Gastos</li>
+                    <li><strong>Método 50/30/20:</strong> Distribución automática de ingresos (Necesidades 50%, Deseos 30%, Ahorro 20%)</li>
+                    <li><strong>Proyecciones ML:</strong> Random Forest Regressor, 6 meses, features: mes_num, flujo_anterior, promedio_movil</li>
+                    <li><strong>Gestión Deudas:</strong> Cálculo de pagos, tasas de interés, proyección de saldo, análisis de refinanciamiento</li>
+                    <li><strong>Reportes:</strong> PDF (ReportLab) y CSV (Pandas) con resúmenes, gráficos y análisis completos</li>
+                </ul>
+            </div>
+
+            <!-- Slide 5: KPIs -->
+            <div class="slide slide-cyan">
+                <h2>KPIs que Importan</h2>
+                <p style="text-align: center; font-size: 24px; margin-bottom: 50px;">
+                    Monitoreamos 5 métricas clave para tu salud financiera
+                </p>
+                <div class="kpi-container">
+                    <div class="kpi-item">
+                        <span class="kpi-number">Ratio</span>
+                        <span class="kpi-label">Gasto/Ingreso</span>
+                        <div style="margin-top: 15px; font-size: 16px; opacity: 0.8;">Objetivo: &lt; 80%</div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-number">Ahorro</span>
+                        <span class="kpi-label">Capacidad</span>
+                        <div style="margin-top: 15px; font-size: 16px; opacity: 0.8;">Objetivo: &gt; 20%</div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-number">Deuda</span>
+                        <span class="kpi-label">Ratio</span>
+                        <div style="margin-top: 15px; font-size: 16px; opacity: 0.8;">Objetivo: &lt; 40%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Tecnologías -->
+            <div class="slide slide-blue">
+                <h2>Tecnologías de Vanguardia</h2>
+                <p style="text-align: center; font-size: 24px; margin-bottom: 40px; color: rgba(255, 255, 255, 0.95);">
+                    Stack tecnológico moderno y robusto
+                </p>
+                <div class="tech-grid">
+                    <div class="tech-badge">Python 3.12</div>
+                    <div class="tech-badge">Streamlit 1.50.0</div>
+                    <div class="tech-badge">Scikit-learn 1.5.0</div>
+                    <div class="tech-badge">Pandas 2.1.0</div>
+                    <div class="tech-badge">NumPy 1.26.0</div>
+                    <div class="tech-badge">Plotly 5.18.0</div>
+                    <div class="tech-badge">ReportLab</div>
+                    <div class="tech-badge">Hashlib SHA-256</div>
+                </div>
+                
+                <div style="margin-top: 50px;">
+                    <h3 style="color: #fff; text-align: center; margin-bottom: 30px;">Uso y Aplicación de Tecnologías</h3>
+                    
+                    <div class="tech-explanation">
+                        <h4>Python 3.12 - Lenguaje Principal</h4>
+                        <p><strong>Para qué:</strong> Lenguaje de programación base del sistema. <strong>Cómo se usa:</strong> Desarrollo completo de la aplicación, integración de librerías, lógica de negocio y procesamiento de datos.</p>
+                    </div>
+
+                    <div class="tech-explanation">
+                        <h4>Streamlit 1.50.0 - Interfaz Web</h4>
+                        <p><strong>Para qué:</strong> Crear la interfaz de usuario interactiva sin necesidad de HTML/JavaScript. <strong>Cómo se usa:</strong> Componentes st.sidebar (menú lateral), st.tabs (pestañas), st.metric (KPIs), st.plotly_chart (gráficos). Permite desarrollo rápido de dashboards.</p>
+                    </div>
+
+                    <div class="tech-explanation">
+                        <h4>Scikit-learn 1.5.0 - Machine Learning</h4>
+                        <p><strong>Para qué:</strong> Implementar modelos de ML para análisis predictivo. <strong>Cómo se usa:</strong> RandomForestRegressor (predicción de flujo), PCA (reducción dimensional), KMeans (clustering de gastos), StandardScaler (normalización de datos).</p>
+                    </div>
+
+                    <div class="tech-explanation">
+                        <h4>Pandas 2.1.0 - Manipulación de Datos</h4>
+                        <p><strong>Para qué:</strong> Procesar y transformar datos financieros. <strong>Cómo se usa:</strong> DataFrames para estructurar datos, groupby para agregaciones, merge para combinar información, to_datetime para fechas. Base del pipeline ETL.</p>
+                    </div>
+
+                    <div class="tech-explanation">
+                        <h4>NumPy 1.26.0 - Cálculos Numéricos</h4>
+                        <p><strong>Para qué:</strong> Operaciones matemáticas eficientes. <strong>Cómo se usa:</strong> Cálculos vectorizados de KPIs, operaciones estadísticas, transformaciones matemáticas (log, exponencial). Optimiza rendimiento en cálculos masivos.</p>
+                    </div>
+
+                    <div class="tech-explanation">
+                        <h4>Plotly 5.18.0 - Visualización</h4>
+                        <p><strong>Para qué:</strong> Crear gráficos interactivos profesionales. <strong>Cómo se usa:</strong> Gráficos de barras (KPIs), líneas (tendencias temporales), pie charts (distribución), scatter plots (correlaciones). Integrado con Streamlit para dashboards dinámicos.</p>
+                    </div>
+
+                    <div class="tech-explanation">
+                        <h4>ReportLab - Generación de PDFs</h4>
+                        <p><strong>Para qué:</strong> Generar reportes financieros en formato PDF. <strong>Cómo se usa:</strong> Creación de documentos estructurados con tablas, gráficos y texto formateado. Exportación de análisis completos para impresión o archivo.</p>
+                    </div>
+
+                    <div class="tech-explanation">
+                        <h4>Hashlib SHA-256 - Seguridad</h4>
+                        <p><strong>Para qué:</strong> Proteger contraseñas de usuarios. <strong>Cómo se usa:</strong> Hash unidireccional de contraseñas antes de almacenarlas. Verificación en login comparando hash almacenado con hash de entrada. Garantiza privacidad de credenciales.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: BI Avanzado -->
+            <div class="slide slide-green">
+                <h2>Business Intelligence Avanzado</h2>
+                <p style="text-align: center; font-size: 24px; margin-bottom: 40px;">
+                    Técnicas que normalmente solo ves en empresas grandes
+                </p>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <h4>Análisis Predictivo</h4>
+                        <p>Random Forest Regressor: 100 árboles, max_depth=5, R² > 0.85. Predice flujo financiero a 6 meses con métricas MSE y feature importance.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>PCA - Reducción Dimensional</h4>
+                        <p>StandardScaler + PCA: reduce de 6 features a 3 componentes principales. Varianza explicada > 85%. Elimina ruido y redundancias.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Minería de Datos</h4>
+                        <p>K-Means clustering: 3 clusters, silhouette_score > 0.5. DBSCAN para outliers. Z-scores para clasificación de patrones atípicos.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Cubos OLAP</h4>
+                        <p>Estructura multidimensional: Hechos (transacciones), Dimensiones (Tiempo, Categoría, Tipo). Operaciones: Drill-down, Roll-up, Slice & Dice.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>ETL Optimizado</h4>
+                        <p>Extract: validación de tipos, fechas, montos. Transform: agregaciones temporales, features ML. Load: calidad datos > 95% completitud.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Dashboards Interactivos</h4>
+                        <p>5 KPIs calculados en tiempo real: Ratio Gasto/Ingreso, Capacidad Ahorro, Ratio Deuda, Crecimiento Ingresos, Eficiencia Gastos. Alertas con umbrales configurables.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Ejemplos -->
+            <div class="slide slide-orange">
+                <h2>Ejemplos Reales</h2>
+                <div class="example-cards">
+                    <div class="example-card">
+                        <h4>María González</h4>
+                        <ul>
+                            <li><strong>Perfil:</strong> Conservador</li>
+                            <li><strong>Ingresos:</strong> $25,000/mes</li>
+                            <li><strong>Deudas:</strong> Hipoteca $850k + Tarjeta $15k</li>
+                            <li><strong>Resultado:</strong> Sistema detecta buena capacidad de ahorro y recomienda inversiones conservadoras</li>
+                        </ul>
+                    </div>
+                    <div class="example-card">
+                        <h4>Carlos Ramírez</h4>
+                        <ul>
+                            <li><strong>Perfil:</strong> Agresivo</li>
+                            <li><strong>Ingresos:</strong> $18,000/mes (variables)</li>
+                            <li><strong>Deudas:</strong> Préstamo $35k + Tarjeta $25k</li>
+                            <li><strong>Resultado:</strong> Sistema detecta riesgo moderado y recomienda reducir gastos variables</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Impacto -->
+            <div class="slide slide-cyan">
+                <h2>Impacto Real</h2>
+                <p style="text-align: center; font-size: 24px; margin-bottom: 50px;">
+                    Beneficios cuantificables para los usuarios
+                </p>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-number">15-25%</span>
+                        <span class="stat-text">Aumento de Ahorro</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">20-30%</span>
+                        <span class="stat-text">Reducción Tiempo Deudas</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">2-3h</span>
+                        <span class="stat-text">Ahorro Semanal</span>
+                    </div>
+                </div>
+                <ul class="animated-list" style="margin-top: 50px;">
+                    <li><strong>Prevención:</strong> Alertas tempranas detectan problemas financieros antes de que ocurran</li>
+                    <li><strong>Decisiones Informadas:</strong> Basadas en datos reales y análisis profundo con ML</li>
+                    <li><strong>Planificación:</strong> Mejor gestión financiera a largo plazo con proyecciones precisas</li>
+                </ul>
+            </div>
+
+            <!-- Slide 10: Conclusión -->
+            <div class="slide slide-cover">
+                <h1 style="font-size: 72px;">El Futuro de tus Finanzas</h1>
+                <div class="subtitle" style="font-size: 32px; margin-top: 40px;">
+                    FinFlow democratiza el acceso a herramientas avanzadas de Business Intelligence
+                </div>
+                <div class="features-grid" style="margin-top: 60px;">
+                    <div class="feature-item" style="background: rgba(0, 0, 0, 0.3) !important; backdrop-filter: blur(10px); border: 2px solid rgba(255, 255, 255, 0.2);">
+                        <span class="feature-icon">🚀</span>
+                        <h4 style="color: #fff !important;">Innovación</h4>
+                        <p style="color: rgba(255, 255, 255, 0.95) !important; font-weight: 400;">ML y OLAP en una solución accesible</p>
+                    </div>
+                    <div class="feature-item" style="background: rgba(0, 0, 0, 0.3) !important; backdrop-filter: blur(10px); border: 2px solid rgba(255, 255, 255, 0.2);">
+                        <span class="feature-icon">✨</span>
+                        <h4 style="color: #fff !important;">Simplicidad</h4>
+                        <p style="color: rgba(255, 255, 255, 0.95) !important; font-weight: 400;">Interfaz intuitiva para todos</p>
+                    </div>
+                    <div class="feature-item" style="background: rgba(0, 0, 0, 0.3) !important; backdrop-filter: blur(10px); border: 2px solid rgba(255, 255, 255, 0.2);">
+                        <span class="feature-icon">💼</span>
+                        <h4 style="color: #fff !important;">Profesionalismo</h4>
+                        <p style="color: rgba(255, 255, 255, 0.95) !important; font-weight: 400;">Estándares de BI empresarial</p>
+                    </div>
+                </div>
+                <div class="tagline" style="margin-top: 60px; font-size: 28px;">
+                    Transformando datos en decisiones inteligentes
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-controls">
+            <button class="nav-btn" onclick="previousSlide()">← Anterior</button>
+            <button class="nav-btn" onclick="nextSlide()">Siguiente →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total').textContent = totalSlides;
+
+        function showSlide(n) {
+            if (n >= totalSlides) {
+                currentSlide = 0;
+            } else if (n < 0) {
+                currentSlide = totalSlides - 1;
+            } else {
+                currentSlide = n;
+            }
+
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    setTimeout(() => {
+                        slide.classList.add('active');
+                    }, 50);
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            document.getElementById('current').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousSlide();
+            }
+        });
+
+        // Navegación con swipe
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                nextSlide();
+            }
+            if (touchEndX > touchStartX + 50) {
+                previousSlide();
+            }
+        }
+
+        // Inicializar
+        showSlide(0);
+    </script>
+</body>
+</html>

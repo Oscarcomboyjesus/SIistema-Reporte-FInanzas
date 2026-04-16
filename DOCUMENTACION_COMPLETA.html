@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinFlow - Documentación Completa del Sistema</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            color: #000;
+            background: #ffffff;
+            background-attachment: fixed;
+            font-size: 12px;
+        }
+
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 25mm 20mm;
+            background: white;
+            box-shadow: none;
+        }
+
+        header {
+            background: white;
+            color: #001F3F;
+            padding: 0;
+            text-align: left;
+            margin: 0 0 20px 0;
+            border-bottom: none;
+            padding-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-shadow: none;
+            color: #001F3F;
+        }
+
+        header p {
+            font-size: 12px;
+            color: #333;
+            line-height: 1.5;
+            margin: 3px 0;
+        }
+
+        .toc {
+            background: white;
+            border: none;
+            border-left: none;
+            padding: 12px;
+            margin: 20px 0;
+            border-radius: 0;
+        }
+
+        .toc h2 {
+            color: #000;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc li {
+            margin: 8px 0;
+        }
+
+        .toc a {
+            color: #0000EE;
+            text-decoration: underline;
+            font-weight: normal;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .toc a:hover {
+            color: #0000CC;
+        }
+
+        section {
+            margin: 20px 0;
+            padding: 0;
+            background: white;
+            border-radius: 0;
+            box-shadow: none;
+            border: none;
+        }
+
+        h2 {
+            color: #000;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            margin-top: 25px;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            color: #000;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 18px 0 10px 0;
+            page-break-after: avoid;
+        }
+
+        h4 {
+            color: #000;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 12px 0 8px 0;
+        }
+
+        p {
+            margin: 12px 0;
+            text-align: justify;
+            font-size: 12px;
+            line-height: 1.5;
+            text-justify: inter-word;
+        }
+
+        ul, ol {
+            margin: 12px 0;
+            padding-left: 25px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        li {
+            margin: 6px 0;
+            line-height: 1.5;
+        }
+
+        .tech-grid {
+            display: block;
+            margin: 15px 0;
+        }
+
+        .tech-card {
+            background: white;
+            padding: 10px 0;
+            border-radius: 0;
+            border-left: none;
+            border-bottom: none;
+            box-shadow: none;
+            margin-bottom: 10px;
+        }
+        
+        .tech-card p {
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 5px 0;
+        }
+
+        .tech-card h4 {
+            color: #000;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 10px 0;
+            margin: 10px 0;
+            border-radius: 0;
+            border-left: none;
+            border-bottom: none;
+            box-shadow: none;
+        }
+        
+        .feature-box p {
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 5px 0;
+        }
+        
+        .feature-box ul {
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 8px 0;
+        }
+
+        .feature-box h4 {
+            color: #000;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            color: #333;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 0;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        strong {
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .warning {
+            background: #fffbf0;
+            border: 1px solid #ffc107;
+            border-left: 3px solid #ffc107;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 0;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .info {
+            background: #f0f8ff;
+            border: 1px solid #0dcaf0;
+            border-left: 3px solid #0dcaf0;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 0;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .success {
+            background: #f0fff4;
+            border: 1px solid #28a745;
+            border-left: 3px solid #28a745;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 0;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border: none;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border: none;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        th {
+            background: #e0e0e0;
+            color: #000;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .step {
+            background: white;
+            padding: 10px 0;
+            margin: 10px 0;
+            border-radius: 0;
+            border-left: none;
+            border-bottom: none;
+            box-shadow: none;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: white;
+            color: #001F3F;
+            width: auto;
+            height: auto;
+            border-radius: 0;
+            text-align: left;
+            line-height: 1.5;
+            font-weight: bold;
+            font-size: 12px;
+            margin-right: 8px;
+            padding: 0;
+        }
+
+        .architecture-diagram {
+            background: white;
+            padding: 15px 0;
+            border-radius: 0;
+            margin: 15px 0;
+            text-align: left;
+            border: none;
+            padding: 15px;
+        }
+
+        .diagram-box {
+            display: block;
+            background: white;
+            border: none;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 0;
+            font-weight: normal;
+            color: #001F3F;
+            font-size: 12px;
+        }
+
+        .arrow {
+            font-size: 14px;
+            color: #333;
+            margin: 5px 0;
+            display: block;
+            text-align: center;
+        }
+
+        footer {
+            background: white;
+            color: #000;
+            text-align: center;
+            padding: 15px 0;
+            margin: 30px 0 0 0;
+            border-top: none;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+        
+        footer p {
+            font-size: 11px;
+            margin: 3px 0;
+        }
+
+        .badge {
+            display: inline;
+            background: white;
+            color: #000;
+            padding: 0;
+            border-radius: 0;
+            font-size: 12px;
+            margin: 0;
+            line-height: 1.5;
+            font-weight: bold;
+        }
+
+        .screenshot-placeholder {
+            background: #e9ecef;
+            border: 2px dashed #adb5bd;
+            padding: 40px;
+            text-align: center;
+            border-radius: 5px;
+            margin: 20px 0;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>FinFlow</h1>
+            <p>Sistema de Business Intelligence para Gestión Financiera Personal</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Documentación Completa del Sistema</p>
+        </header>
+
+        <div class="toc">
+            <h2>Tabla de Contenidos</h2>
+            <ul>
+                <li><a href="#introduccion">1. Introducción</a></li>
+                <li><a href="#arquitectura">2. Arquitectura del Sistema</a></li>
+                <li><a href="#paleta-colores">3. Paleta de Colores y Psicología</a></li>
+                <li><a href="#tecnologias">4. Tecnologías Utilizadas</a></li>
+                <li><a href="#funcionalidades">5. Funcionalidades</a></li>
+                <li><a href="#bi-avanzado">6. BI Avanzado</a></li>
+                <li><a href="#instalacion">7. Instalación y Configuración</a></li>
+                <li><a href="#manual-usuario">8. Manual de Usuario</a></li>
+                <li><a href="#ejemplos">9. Ejemplos de Uso</a></li>
+                <li><a href="#conclusion">10. Conclusión</a></li>
+            </ul>
+        </div>
+
+        <section id="introduccion">
+            <h2>1. Introducción</h2>
+            
+            <h3>1.1 Identidad de la Empresa: ¿Qué significa FinFlow?</h3>
+            <p>
+                <strong>FinFlow</strong> es un nombre compuesto que representa la esencia del sistema:
+            </p>
+            <ul>
+                <li><strong>Fin:</strong> Abreviatura de "Finanzas" o "Financial", representando el ámbito financiero y económico.</li>
+                <li><strong>Flow:</strong> Significa "flujo" en inglés, representando el movimiento continuo y dinámico del dinero.</li>
+            </ul>
+            <p>
+                Juntos, <strong>FinFlow</strong> significa "Flujo Financiero", encapsulando la visión de un sistema que gestiona, 
+                analiza y optimiza el flujo continuo de recursos financieros de manera inteligente y fluida. El nombre transmite 
+                la idea de un movimiento constante, organizado y controlado de las finanzas personales, donde cada transacción 
+                forma parte de un flujo mayor que puede ser analizado, predicho y optimizado.
+            </p>
+            <p>
+                <strong>Misión:</strong> Proporcionar herramientas avanzadas de Business Intelligence para que las personas 
+                gestionen sus finanzas personales de manera inteligente, tomando decisiones informadas basadas en datos y análisis predictivo.
+            </p>
+            <p>
+                <strong>Visión:</strong> Ser la plataforma líder en gestión financiera personal inteligente, combinando 
+                tecnología de vanguardia con simplicidad de uso, para empoderar a las personas en el control de su futuro financiero.
+            </p>
+            
+            <h3>1.2 ¿Qué es FinFlow?</h3>
+            <p>
+                <strong>FinFlow</strong> es un sistema completo de Business Intelligence (BI) diseñado para la gestión financiera personal. 
+                Integra técnicas avanzadas de análisis de datos, machine learning, minería de datos y OLAP para proporcionar 
+                insights profundos sobre la situación financiera del usuario.
+            </p>
+
+            <h3>1.3 Objetivos del Sistema</h3>
+            <ul>
+                <li><strong>Gestión Intuitiva:</strong> Interfaz simple para usuarios sin conocimientos financieros avanzados</li>
+                <li><strong>Análisis Predictivo:</strong> Predicción de riesgos financieros y flujo de dinero futuro</li>
+                <li><strong>Clasificación Automática:</strong> Categorización inteligente de gastos e ingresos</li>
+                <li><strong>Recomendaciones Personalizadas:</strong> Sugerencias basadas en el perfil del usuario</li>
+                <li><strong>Alertas en Tiempo Real:</strong> Notificaciones automáticas de problemas financieros</li>
+                <li><strong>Análisis Multidimensional:</strong> Consultas OLAP para análisis profundos</li>
+            </ul>
+
+            <h3>1.4 Características Principales</h3>
+            <p><strong>Sistema de Autenticación:</strong> Login seguro por correo electrónico con contraseñas hasheadas. Cada usuario tiene sus propios datos aislados.</p>
+            
+            <p><strong>Dashboard Interactivo:</strong> Visualización en tiempo real de métricas financieras, KPIs, gráficos interactivos y alertas.</p>
+            
+            <p><strong>Machine Learning:</strong> Modelos avanzados de ML para clustering, clasificación, regresión y reducción de dimensionalidad (PCA).</p>
+            
+            <p><strong>Análisis OLAP:</strong> Cubos multidimensionales para análisis desde diferentes perspectivas (tiempo, categoría, tipo).</p>
+            
+            <p><strong>ETL Optimizado:</strong> Procesos de extracción, transformación y carga de datos con validación y control de calidad.</p>
+        </section>
+
+        <section id="arquitectura">
+            <h2>2. Arquitectura del Sistema</h2>
+
+            <h3>2.1 Arquitectura General</h3>
+            <div class="architecture-diagram">
+                <div class="diagram-box">Capa de Presentación (Streamlit)</div>
+                <span class="arrow">↓</span>
+                <div class="diagram-box">Capa de Análisis BI (bi_avanzado.py)</div>
+                <span class="arrow">↓</span>
+                <div class="diagram-box">Capa de Procesamiento (ETL, Validación)</div>
+                <span class="arrow">↓</span>
+                <div class="diagram-box">Capa de Persistencia (JSON/MySQL)</div>
+            </div>
+
+            <h3>2.2 Componentes del Sistema</h3>
+            
+            <h4>2.2.1 Capa de Presentación</h4>
+            <ul>
+                <li><strong>finflow_login.py:</strong> Aplicación principal Streamlit con interfaz de usuario</li>
+                <li><strong>Autenticación:</strong> Sistema de login/registro con validación de usuarios</li>
+                <li><strong>Dashboard:</strong> Visualización de métricas, KPIs y gráficos interactivos</li>
+                <li><strong>Navegación:</strong> Menú lateral con múltiples secciones</li>
+            </ul>
+
+            <h4>2.2.2 Capa de Análisis BI</h4>
+            <ul>
+                <li><strong>bi_avanzado.py:</strong> Módulo principal de análisis avanzado</li>
+                <li><strong>Análisis Predictivo:</strong> Modelos de predicción de riesgo y flujo financiero</li>
+                <li><strong>PCA:</strong> Reducción de dimensionalidad</li>
+                <li><strong>Minería de Datos:</strong> Clustering, clasificación, regresión</li>
+                <li><strong>OLAP:</strong> Cubos multidimensionales y consultas</li>
+            </ul>
+
+            <h4>2.2.3 Capa de Procesamiento</h4>
+            <ul>
+                <li><strong>ETL:</strong> Extract, Transform, Load optimizado</li>
+                <li><strong>Validación:</strong> Control de calidad de datos</li>
+                <li><strong>Transformación:</strong> Normalización y enriquecimiento de datos</li>
+            </ul>
+
+            <h4>2.2.4 Capa de Persistencia</h4>
+            <ul>
+                <li><strong>finflow_users.json:</strong> Datos financieros de usuarios</li>
+                <li><strong>finflow_auth.json:</strong> Credenciales de autenticación</li>
+                <li><strong>MySQL (opcional):</strong> Base de datos relacional para producción</li>
+            </ul>
+
+            <h3>2.3 Flujo de Datos</h3>
+            <ol>
+                <li>Usuario ingresa datos → <strong>Interfaz Streamlit</strong></li>
+                <li>Validación y guardado → <strong>Persistencia JSON</strong></li>
+                <li>Solicitud de análisis → <strong>Módulo BI Avanzado</strong></li>
+                <li>Procesamiento ETL → <strong>Extracción, Transformación, Carga</strong></li>
+                <li>Aplicación de modelos ML → <strong>PCA, Clustering, Regresión</strong></li>
+                <li>Construcción de cubo OLAP → <strong>Análisis Multidimensional</strong></li>
+                <li>Visualización de resultados → <strong>Dashboard Interactivo</strong></li>
+                <li>Generación de alertas → <strong>Sistema de Notificaciones</strong></li>
+            </ol>
+        </section>
+
+        <section id="paleta-colores">
+            <h2>3. Paleta de Colores y Psicología del Color</h2>
+            
+            <h3>3.1 Paleta Principal: Azul BBVA</h3>
+            <p>
+                FinFlow utiliza una paleta de colores inspirada en la identidad visual de BBVA, una de las instituciones 
+                financieras más reconocidas mundialmente. Esta elección no es casual, sino estratégica, basada en la 
+                psicología del color aplicada al sector financiero.
+            </p>
+            
+            <p><strong>Azul Oscuro (#001F3F):</strong> Confianza, estabilidad, profesionalismo, seguridad. Transmite seriedad y responsabilidad financiera. Es el color base que genera confianza en el usuario.</p>
+            
+            <p><strong>Azul Medio (#003366):</strong> Equilibrio, calma, inteligencia. Representa estabilidad financiera y decisiones racionales. Facilita la concentración en análisis complejos.</p>
+            
+            <p><strong>Azul Claro (#004481):</strong> Claridad, comunicación, accesibilidad. Hace que la información compleja sea más digerible. Genera sensación de modernidad y tecnología.</p>
+            
+            <p><strong>Azul Accent (#0073E6):</strong> Acción, dinamismo, innovación. Usado para elementos interactivos y llamados a la acción. Transmite energía positiva y progreso.</p>
+            
+            <h3>3.2 Colores de Estado y Feedback</h3>
+            
+            <p><strong>Verde (#00C853) - Éxito:</strong> Crecimiento, prosperidad, salud financiera. Indica situaciones positivas, ahorros exitosos, metas alcanzadas. Genera sensación de logro y bienestar.</p>
+            
+            <p><strong>Naranja (#FF9800) - Advertencia:</strong> Precaución, atención, optimismo controlado. Alerta sobre situaciones que requieren atención sin generar pánico. Mantiene al usuario informado sin alarmar.</p>
+            
+            <p><strong>Rojo (#E53935) - Crítico:</strong> Urgencia, acción inmediata, importancia. Señala situaciones críticas que requieren atención inmediata. Genera respuesta rápida del usuario.</p>
+            
+            <h3>3.3 Justificación de la Paleta</h3>
+            <p>
+                La elección de la paleta azul BBVA para FinFlow se basa en estudios de psicología del color aplicados al sector financiero:
+            </p>
+            <ul>
+                <li><strong>Confianza:</strong> El azul es el color más asociado con confianza y seguridad, esencial en servicios financieros.</li>
+                <li><strong>Profesionalismo:</strong> Transmite seriedad y competencia técnica, importante para análisis financieros complejos.</li>
+                <li><strong>Calma:</strong> Reduce la ansiedad asociada con decisiones financieras, facilitando análisis racionales.</li>
+                <li><strong>Estabilidad:</strong> El azul oscuro sugiere solidez y permanencia, valores clave en gestión financiera.</li>
+                <li><strong>Modernidad:</strong> Los tonos azules claros comunican innovación tecnológica y vanguardia.</li>
+            </ul>
+            
+            <h3>3.4 Aplicación en la Interfaz</h3>
+            <p>
+                La paleta se aplica estratégicamente en la interfaz:
+            </p>
+            <ul>
+                <li><strong>Fondo:</strong> Gradiente azul oscuro que genera profundidad y profesionalismo.</li>
+                <li><strong>Elementos principales:</strong> Azul medio para contenedores y tarjetas importantes.</li>
+                <li><strong>Botones y acciones:</strong> Azul accent para elementos interactivos y llamados a la acción.</li>
+                <li><strong>Alertas:</strong> Sistema de colores (verde/naranja/rojo) para feedback inmediato.</li>
+                <li><strong>Glassmorphism:</strong> Efectos de vidrio esmerilado que modernizan la estética manteniendo la legibilidad.</li>
+            </ul>
+            
+            <div class="info">
+                <strong>Nota de Diseño:</strong> La combinación de glassmorphism (efecto vidrio) con la paleta azul BBVA crea 
+                una identidad visual única que equilibra modernidad tecnológica con confianza financiera tradicional.
+            </div>
+        </section>
+
+        <section id="tecnologias">
+            <h2>4. Tecnologías Utilizadas</h2>
+
+            <p><strong>Python 3.12+:</strong> Lenguaje principal del sistema. Utilizado para toda la lógica de negocio, procesamiento de datos y análisis.</p>
+            
+            <p><strong>Streamlit:</strong> Framework web para crear la interfaz de usuario interactiva. Permite dashboards dinámicos sin necesidad de HTML/CSS/JS complejo.</p>
+            
+            <p><strong>Pandas y NumPy:</strong> Bibliotecas para manipulación y análisis de datos. Pandas para DataFrames y NumPy para operaciones numéricas.</p>
+            
+            <p><strong>Scikit-learn:</strong> Biblioteca de Machine Learning. Utilizada para PCA, K-Means, Random Forest, y otros algoritmos de ML.</p>
+            
+            <p><strong>Plotly:</strong> Biblioteca de visualización interactiva. Gráficos dinámicos con zoom, filtros y actualización en tiempo real.</p>
+            
+            <p><strong>JSON:</strong> Formato de persistencia de datos. Fácil migración a bases de datos relacionales (MySQL/PostgreSQL).</p>
+            
+            <p><strong>ReportLab:</strong> Generación de reportes PDF profesionales con gráficos, tablas y análisis.</p>
+            
+            <p><strong>Hashlib:</strong> Biblioteca para hash de contraseñas. Implementa SHA-256 para seguridad de credenciales.</p>
+
+            <h3>3.1 Stack Tecnológico Completo</h3>
+            <table>
+                <tr>
+                    <th>Categoría</th>
+                    <th>Tecnología</th>
+                    <th>Propósito</th>
+                </tr>
+                <tr>
+                    <td>Lenguaje</td>
+                    <td>Python 3.12+</td>
+                    <td>Desarrollo principal</td>
+                </tr>
+                <tr>
+                    <td>Framework Web</td>
+                    <td>Streamlit</td>
+                    <td>Interfaz de usuario</td>
+                </tr>
+                <tr>
+                    <td>Procesamiento de Datos</td>
+                    <td>Pandas, NumPy</td>
+                    <td>Manipulación y análisis</td>
+                </tr>
+                <tr>
+                    <td>Machine Learning</td>
+                    <td>Scikit-learn</td>
+                    <td>Modelos ML avanzados</td>
+                </tr>
+                <tr>
+                    <td>Visualización</td>
+                    <td>Plotly, Matplotlib</td>
+                    <td>Gráficos interactivos</td>
+                </tr>
+                <tr>
+                    <td>Persistencia</td>
+                    <td>JSON, MySQL (opcional)</td>
+                    <td>Almacenamiento de datos</td>
+                </tr>
+                <tr>
+                    <td>Reportes</td>
+                    <td>ReportLab, CSV</td>
+                    <td>Exportación de datos</td>
+                </tr>
+                <tr>
+                    <td>Seguridad</td>
+                    <td>Hashlib (SHA-256)</td>
+                    <td>Autenticación segura</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="funcionalidades">
+            <h2>5. Funcionalidades del Sistema</h2>
+
+            <h3>4.1 Autenticación y Gestión de Usuarios</h3>
+            <p><strong>Login y Registro:</strong> Registro de nuevos usuarios con correo electrónico, validación de formato de email, contraseñas hasheadas con SHA-256, aislamiento de datos por usuario, interfaz glassmorphism estilo BBVA.</p>
+
+            <h3>4.2 Dashboard Principal</h3>
+            <p><strong>Métricas en Tiempo Real:</strong> Ingresos Totales (suma de todos los ingresos registrados), Gastos Totales (suma de todos los gastos), Flujo Neto (diferencia entre ingresos y gastos), Capacidad de Ahorro (porcentaje disponible para ahorro).</p>
+            
+            <p><strong>KPIs Avanzados:</strong> Ratio Gasto/Ingreso (% de ingresos destinado a gastos), Capacidad de Ahorro (% disponible para ahorro), Ratio Deuda/Ingreso (% destinado a pagos de deuda), Crecimiento de Ingresos (tasa de crecimiento mensual), Eficiencia de Gastos (% de gastos necesarios vs variables).</p>
+            
+            <p><strong>Alertas en Tiempo Real:</strong> Alertas Críticas (riesgo de insolvencia, sobreendeudamiento), Alertas Altas (ratios fuera de rango saludable), Alertas Predictivas (basadas en análisis ML), Recomendaciones (acciones específicas para mejorar).</p>
+
+            <h3>4.3 Método de Sueldo</h3>
+            <p><strong>Distribución 50/30/20:</strong> Sistema que ayuda a distribuir el sueldo según la regla financiera: 50% Necesidades (gastos esenciales: vivienda, alimentación, transporte), 30% Deseos (gastos variables: entretenimiento, compras), 20% Ahorro (ahorro e inversión).</p>
+
+            <h3>4.4 Gestión de Movimientos</h3>
+            <p><strong>Registro de Transacciones:</strong> Registro de ingresos y gastos, clasificación automática (el sistema identifica la categoría basándose en la descripción), categorías predefinidas (Alimentación, Transporte, Vivienda, Servicios, Salud, Educación, Entretenimiento, Compras, Ahorro, Viajes, Tecnología, Otros), visualización de historial completo, filtros por fecha, tipo y categoría.</p>
+
+            <h3>4.5 Gestión de Deudas</h3>
+            <p><strong>Control de Deudas:</strong> Registro de deudas (tarjetas, préstamos, hipotecas), información de saldo, pago mensual y tasa de interés, cálculo automático de tiempo de pago, análisis de capacidad de pago.</p>
+
+            <h3>4.6 Previsión de Deudas</h3>
+            <p><strong>Proyección de Pagos:</strong> Proyección mes a mes de pagos de deuda, cálculo de intereses acumulados, visualización de evolución del saldo, identificación de fechas críticas.</p>
+
+            <h3>4.7 Recomendaciones de Inversión</h3>
+            <p><strong>Sugerencias Personalizadas:</strong> Recomendaciones basadas en el perfil del usuario (Conservador, Moderado, Agresivo), análisis de capacidad de inversión, sugerencias de productos financieros, cálculo de ROI potencial.</p>
+
+            <h3>4.8 Flujo Financiero</h3>
+            <p><strong>Análisis de Flujo:</strong> Proyección de flujo financiero futuro, simulación con ingresos mensuales específicos, visualización de degradación por gastos, identificación de meses críticos.</p>
+
+            <h3>4.9 Reportes</h3>
+            <p><strong>Exportación de Datos:</strong> Reporte PDF (documento completo con gráficos, análisis y resúmenes), Reporte CSV (exportación de datos para análisis en Excel), incluye métricas, gráficos y recomendaciones.</p>
+        </section>
+
+        <section id="bi-avanzado">
+            <h2>6. Business Intelligence Avanzado</h2>
+
+            <h3>5.1 Análisis Predictivo</h3>
+            <p><strong>Predicción de Riesgo de Endeudamiento:</strong> Modelo que clasifica el nivel de riesgo financiero (Bajo, Moderado, Alto, Crítico) basándose en: ratio de gastos sobre ingresos, ratio de deuda sobre ingresos, tendencia de gastos, historial financiero. Algoritmo: Reglas de negocio + Análisis de ratios + Tendencias temporales.</p>
+
+            <p><strong>Regresión de Flujo Financiero:</strong> Predicción del flujo financiero futuro usando Random Forest Regressor: predicción a 6 meses, features (mes, flujo anterior, promedio móvil), métricas (R² Score, MSE), niveles de confianza por período.</p>
+
+            <h3>5.2 Reducción de Dimensionalidad (PCA)</h3>
+            <p><strong>Principal Component Analysis:</strong> Reduce la complejidad de los datos manteniendo la información más importante. Features procesadas: monto, monto_log, dia_semana, es_fin_mes, es_ingreso, es_gasto. Estandarización con StandardScaler, 3 componentes principales, varianza explicada > 80%, elimina ruido y redundancias.</p>
+
+            <h3>5.3 Minería de Datos</h3>
+            
+            <p><strong>Clustering (K-Means):</strong> Agrupa gastos similares para identificar patrones: 3 clusters de gastos, análisis de centroides, score de Silueta para validar calidad, identificación de categorías frecuentes por cluster.</p>
+
+            <p><strong>Clasificación de Patrones:</strong> Clasifica gastos como Normal, Alto o Bajo: uso de Z-scores para detectar anomalías, comparación con estadísticas históricas, identificación automática de gastos atípicos.</p>
+
+            <p><strong>Regresión con Random Forest:</strong> Predicción de flujo financiero con modelo no lineal: 100 árboles de decisión, feature importance para interpretabilidad, métricas de precisión (R², MSE).</p>
+
+            <h3>5.4 Cubos OLAP</h3>
+            <p><strong>Estructura Multidimensional:</strong> Cubo de datos con hechos y dimensiones: Hechos (transacciones - movimientos financieros), Dimensión Tiempo (Año → Mes → Trimestre), Dimensión Categoría (clasificación: Necesario, Variable, Objetivo, Inversión), Dimensión Tipo (Ingreso/Gasto).</p>
+
+            <p><strong>Operaciones OLAP:</strong> Drill-down (navegar a mayor detalle en una dimensión), Roll-up (agregar datos a un nivel superior), Slice & Dice (filtrar por dimensiones específicas), Consultas Multidimensionales (análisis por tiempo, categoría, tipo).</p>
+
+            <h3>5.5 Procesos ETL Optimizados</h3>
+            <p><strong>Extract, Transform, Load:</strong> Extract (Extracción): carga de datos desde JSON, validación de estructura, manejo de errores y datos faltantes. Transform (Transformación): limpieza (eliminación de duplicados, valores nulos), normalización (conversión de tipos, formatos), enriquecimiento (cálculo de features derivadas), validación de calidad (métricas de completitud). Load (Carga): carga a estructura OLAP, persistencia en JSON estructurado, optimización de almacenamiento.</p>
+
+            <p><strong>Métricas de Calidad:</strong> Completitud (% de registros completos), Duplicados (cantidad de registros duplicados), Validez (registros que pasan validaciones).</p>
+        </section>
+
+        <section id="instalacion">
+            <h2>7. Instalación y Configuración</h2>
+
+            <h3>6.1 Requisitos del Sistema</h3>
+            <ul>
+                <li>Python 3.12 o superior</li>
+                <li>Sistema operativo: Linux, Windows o macOS</li>
+                <li>4 GB de RAM mínimo (8 GB recomendado)</li>
+                <li>1 GB de espacio en disco</li>
+                <li>Conexión a internet (para descargar dependencias)</li>
+            </ul>
+
+            <h3>6.2 Instalación de Dependencias</h3>
+            <div class="code-block">
+# Crear entorno virtual
+python3 -m venv bi_env
+
+# Activar entorno virtual
+source bi_env/bin/activate  # Linux/Mac
+# o
+bi_env\Scripts\activate  # Windows
+
+# Instalar dependencias
+pip install streamlit pandas numpy plotly scikit-learn reportlab
+            </div>
+
+            <h3>6.3 Estructura de Archivos</h3>
+            <div class="code-block">
+PROYECTO MARIO/
+├── finflow_login.py          # Aplicación principal
+├── bi_avanzado.py            # Módulo BI avanzado
+├── crear_usuarios_demo.py    # Script para crear usuarios demo
+├── finflow_users.json        # Datos de usuarios (generado)
+├── finflow_auth.json         # Autenticación (generado)
+├── bi_env/                   # Entorno virtual
+└── DOCUMENTACION_COMPLETA.html  # Esta documentación
+            </div>
+
+            <h3>6.4 Ejecución del Sistema</h3>
+            <div class="code-block">
+# Activar entorno virtual
+source bi_env/bin/activate
+
+# Ejecutar aplicación
+streamlit run finflow_login.py --server.port 8501 --server.address 0.0.0.0
+
+# Acceder en navegador
+# http://localhost:8501
+            </div>
+
+            <div class="info">
+                <strong>Nota:</strong> El sistema crea automáticamente los archivos JSON necesarios al primer uso.
+            </div>
+        </section>
+
+        <section id="manual-usuario">
+            <h2>8. Manual de Usuario</h2>
+
+            <h3>8.1 Primer Acceso</h3>
+            
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Acceder a la Aplicación</strong>
+                <p>Abre tu navegador y ve a <code>http://localhost:8501</code></p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Registro de Nuevo Usuario</strong>
+                <p>
+                    Si es tu primera vez:
+                </p>
+                <ul>
+                    <li>Haz clic en "Registrarse"</li>
+                    <li>Ingresa tu correo electrónico</li>
+                    <li>Crea una contraseña segura</li>
+                    <li>Confirma tu contraseña</li>
+                    <li>Haz clic en "Crear Cuenta"</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Iniciar Sesión</strong>
+                <p>
+                    Si ya tienes cuenta:
+                </p>
+                <ul>
+                    <li>Ingresa tu correo electrónico</li>
+                    <li>Ingresa tu contraseña</li>
+                    <li>Haz clic en "Iniciar Sesión"</li>
+                </ul>
+            </div>
+
+            <h3>8.2 Configuración Inicial</h3>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Completar Perfil</strong>
+                <p>
+                    En tu primer acceso, el sistema te guiará paso a paso:
+                </p>
+                <ul>
+                    <li><strong>Paso 1:</strong> Ingresa tu nombre completo</li>
+                    <li><strong>Paso 2:</strong> Ingresa tus ingresos mensuales (después de impuestos)</li>
+                    <li><strong>Paso 3:</strong> Selecciona tu perfil financiero (Conservador, Moderado, Agresivo)</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Registrar Primeros Movimientos</strong>
+                <p>
+                    Comienza registrando tus ingresos y gastos:
+                </p>
+                <ul>
+                    <li>Ve a la sección "Movimientos" en el menú lateral</li>
+                    <li>Haz clic en "Agregar Movimiento"</li>
+                    <li>Selecciona si es Ingreso o Gasto</li>
+                    <li>Ingresa la fecha, descripción y monto</li>
+                    <li>El sistema clasificará automáticamente la categoría</li>
+                    <li>Haz clic en "Guardar"</li>
+                </ul>
+            </div>
+
+            <h3>8.3 Uso del Dashboard</h3>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Ver Métricas Principales</strong>
+                <p>
+                    En el Dashboard verás:
+                </p>
+                <ul>
+                    <li>Ingresos Totales</li>
+                    <li>Gastos Totales</li>
+                    <li>Flujo Neto (diferencia)</li>
+                    <li>Capacidad de Ahorro (%)</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Revisar KPIs</strong>
+                <p>
+                    Los KPIs muestran tu salud financiera:
+                </p>
+                <ul>
+                    <li><strong>Verde:</strong> Situación saludable</li>
+                    <li><strong>Amarillo:</strong> Requiere atención</li>
+                    <li><strong>Rojo:</strong> Situación crítica</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Revisar Alertas</strong>
+                <p>
+                    Las alertas te informan sobre:
+                </p>
+                <ul>
+                    <li>Problemas financieros detectados</li>
+                    <li>Recomendaciones para mejorar</li>
+                    <li>Predicciones de riesgo</li>
+                </ul>
+                <p>Cada alerta incluye una acción recomendada.</p>
+            </div>
+
+            <h3>8.4 Método de Sueldo</h3>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Acceder a Método de Sueldo</strong>
+                <p>En el menú lateral, selecciona "Método de Sueldo"</p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Ver Distribución</strong>
+                <p>
+                    El sistema mostrará cómo deberías distribuir tu sueldo:
+                </p>
+                <ul>
+                    <li><strong>50% Necesidades:</strong> Gastos esenciales</li>
+                    <li><strong>30% Deseos:</strong> Gastos variables</li>
+                    <li><strong>20% Ahorro:</strong> Ahorro e inversión</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Comparar con Realidad</strong>
+                <p>
+                    El sistema compara tu distribución real con la ideal y te muestra dónde ajustar.
+                </p>
+            </div>
+
+            <h3>8.5 Gestión de Deudas</h3>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Registrar Deuda</strong>
+                <p>
+                    En la sección "Deudas":
+                </p>
+                <ul>
+                    <li>Haz clic en "Agregar Deuda"</li>
+                    <li>Selecciona el tipo (Tarjeta, Préstamo, Hipoteca, etc.)</li>
+                    <li>Ingresa el saldo actual</li>
+                    <li>Ingresa el pago mensual</li>
+                    <li>Ingresa la tasa de interés anual</li>
+                    <li>Guarda la información</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Ver Previsión</strong>
+                <p>
+                    En "Previsión de Deudas" verás:
+                </p>
+                <ul>
+                    <li>Proyección mes a mes</li>
+                    <li>Evolución del saldo</li>
+                    <li>Intereses acumulados</li>
+                    <li>Fecha estimada de pago completo</li>
+                </ul>
+            </div>
+
+            <h3>8.6 BI Avanzado</h3>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Acceder a BI Avanzado</strong>
+                <p>
+                    En el menú lateral, selecciona "BI Avanzado". Necesitas tener movimientos registrados.
+                </p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Análisis Predictivo</strong>
+                <p>
+                    En la pestaña "Análisis Predictivo":
+                </p>
+                <ul>
+                    <li>Verás tu riesgo actual y futuro</li>
+                    <li>Probabilidad de problemas financieros</li>
+                    <li>Ratios financieros</li>
+                    <li>Recomendaciones basadas en ML</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>PCA - Reducción Dimensional</strong>
+                <p>
+                    En la pestaña "PCA":
+                </p>
+                <ul>
+                    <li>Varianza explicada por componente</li>
+                    <li>Reducción de dimensionalidad lograda</li>
+                    <li>Gráficos de componentes principales</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Minería de Datos</strong>
+                <p>
+                    En la pestaña "Minería de Datos":
+                </p>
+                <ul>
+                    <li><strong>Clustering:</strong> Grupos de gastos similares</li>
+                    <li><strong>Patrones:</strong> Gastos normales, altos, bajos</li>
+                    <li><strong>Regresión:</strong> Predicción de flujo futuro</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <span class="step-number">5</span>
+                <strong>Cubos OLAP</strong>
+                <p>
+                    En la pestaña "Cubos OLAP":
+                </p>
+                <ul>
+                    <li>Análisis por tiempo (roll-up)</li>
+                    <li>Análisis por categoría (drill-down)</li>
+                    <li>Visualizaciones multidimensionales</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <span class="step-number">6</span>
+                <strong>ETL y Calidad</strong>
+                <p>
+                    En la pestaña "ETL y Calidad":
+                </p>
+                <ul>
+                    <li>Métricas de calidad de datos</li>
+                    <li>Completitud de registros</li>
+                    <li>Detección de duplicados</li>
+                </ul>
+            </div>
+
+            <h3>8.7 Generar Reportes</h3>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Acceder a Reportes</strong>
+                <p>En el menú lateral, selecciona "Reportes"</p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Generar PDF</strong>
+                <p>
+                    <ul>
+                        <li>Haz clic en "Generar Reporte PDF"</li>
+                        <li>Espera a que se genere el documento</li>
+                        <li>Haz clic en "Descargar PDF"</li>
+                    </ul>
+                </p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Generar CSV</strong>
+                <p>
+                    <ul>
+                        <li>Haz clic en "Generar Reporte CSV"</li>
+                        <li>Haz clic en "Descargar CSV"</li>
+                        <li>Abre el archivo en Excel para análisis adicional</li>
+                    </ul>
+                </p>
+            </div>
+
+            <h3>8.8 Consejos de Uso</h3>
+
+            <div class="info">
+                <strong>Consejo 1:</strong> Registra tus movimientos regularmente para tener análisis más precisos.
+            </div>
+
+            <div class="info">
+                <strong>Consejo 2:</strong> Revisa las alertas diariamente para mantener tu salud financiera.
+            </div>
+
+            <div class="info">
+                <strong>Consejo 3:</strong> Usa el Método de Sueldo para planificar tu presupuesto mensual.
+            </div>
+
+            <div class="info">
+                <strong>Consejo 4:</strong> Explora BI Avanzado para insights profundos sobre tus finanzas.
+            </div>
+
+            <div class="warning">
+                <strong>Importante:</strong> Tus datos se guardan localmente. Haz respaldos regulares de los archivos JSON.
+            </div>
+        </section>
+
+        <section id="ejemplos">
+            <h2>9. Ejemplos de Uso</h2>
+
+            <h3>9.1 Usuario Demo: María González</h3>
+            <p><strong>Perfil: Conservador.</strong> Ingresos: $25,000/mes. Deudas: Hipoteca ($850,000) y Tarjeta ($15,000). Metas: Fondo de emergencia y vacaciones. Análisis: El sistema detecta buena capacidad de ahorro y recomienda inversiones conservadoras.</p>
+
+            <h3>9.2 Usuario Demo: Carlos Ramírez</h3>
+            <p><strong>Perfil: Agresivo.</strong> Ingresos: $18,000/mes (con ingresos variables). Deudas: Préstamo personal ($35,000) y Tarjeta ($25,000). Metas: Inversión en acciones. Análisis: El sistema detecta riesgo moderado y recomienda reducir gastos variables.</p>
+
+            <h3>9.3 Escenario: Detección de Problema</h3>
+            <p><strong>Alerta Crítica Generada:</strong> Si un usuario tiene gastos que representan más del 90% de sus ingresos, el sistema genera una alerta crítica, muestra el ratio exacto (ej: 92.5%), recomienda "Reducir gastos inmediatamente en al menos 20%", y el análisis predictivo indica riesgo "Crítico".</p>
+
+            <h3>9.4 Escenario: Análisis OLAP</h3>
+            <p><strong>Consulta Multidimensional:</strong> Un usuario quiere ver sus gastos por categoría en el último trimestre. El sistema hace roll-up por tiempo (mes → trimestre), hace drill-down por categoría, muestra que "Vivienda" representa el 45% de sus gastos, y genera una alerta porque supera el 40% recomendado.</p>
+        </section>
+
+        <section id="conclusion">
+            <h2>10. Conclusión</h2>
+
+            <h3>10.1 Resumen del Sistema</h3>
+            <p>
+                <strong>FinFlow</strong> es un sistema completo de Business Intelligence que integra técnicas avanzadas 
+                de análisis de datos, machine learning y OLAP para proporcionar una gestión financiera personal inteligente. 
+                El sistema cumple con todos los requisitos de BI avanzado:
+            </p>
+
+            <ul>
+                <li>Análisis predictivo con modelos ML</li>
+                <li>Reducción de dimensionalidad (PCA)</li>
+                <li>Modelos avanzados de minería de datos</li>
+                <li>Cubos OLAP multidimensionales</li>
+                <li>Procesos ETL optimizados</li>
+                <li>Arquitectura de BD robusta</li>
+                <li>Dashboards con KPIs y alertas en tiempo real</li>
+            </ul>
+
+            <h3>10.2 Ventajas del Sistema</h3>
+            <div class="success">
+                <ul>
+                    <li><strong>Intuitivo:</strong> Interfaz simple para usuarios sin conocimientos técnicos</li>
+                    <li><strong>Completo:</strong> Cubre todas las necesidades de gestión financiera</li>
+                    <li><strong>Inteligente:</strong> Usa ML para predicciones y recomendaciones</li>
+                    <li><strong>Escalable:</strong> Fácil migración a bases de datos relacionales</li>
+                    <li><strong>Profesional:</strong> Cumple con estándares de BI empresarial</li>
+                </ul>
+            </div>
+
+            <h3>10.3 Próximas Mejoras</h3>
+            <ul>
+                <li>Migración a base de datos relacional (MySQL/PostgreSQL)</li>
+                <li>Integración con Apache Kylin para OLAP a gran escala</li>
+                <li>Integración con Apache Superset para dashboards avanzados</li>
+                <li>Procesamiento en tiempo real con Apache Kafka</li>
+                <li>Modelos de Deep Learning para predicciones más precisas</li>
+                <li>Aplicación móvil (iOS/Android)</li>
+                <li>Integración con bancos para importación automática</li>
+            </ul>
+
+            <h3>10.4 Soporte y Contacto</h3>
+            <p>
+                Para más información sobre el sistema, consulta la documentación técnica en 
+                <code>ARQUITECTURA_BI_AVANZADO.md</code> o revisa el código fuente comentado.
+            </p>
+        </section>
+
+        <footer>
+            <p><strong>FinFlow</strong> - Sistema de Business Intelligence para Gestión Financiera Personal</p>
+            <p>Versión 1.0 | Documentación Generada: 2024</p>
+            <p>Tecnologías: Python, Streamlit, Scikit-learn, Pandas, Plotly, OLAP, Machine Learning</p>
+        </footer>
+    </div>
+</body>
+</html>
+
